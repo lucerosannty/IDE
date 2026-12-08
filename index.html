@@ -230,7 +230,35 @@ legend+*{clear:left}
 .sk i{display:block;height:14px;border-radius:99px;background:var(--sf2)}
 .sk i:nth-child(2){width:80%}.sk i:nth-child(3){width:55%}
 @media (prefers-reduced-motion:no-preference){.sk i{background:linear-gradient(90deg,var(--sf2),var(--ln),var(--sf2));background-size:200% 100%;animation:shimmer 1.4s linear infinite}}
-.fld{display:block;font-weight:600;margin-bottom:16px}
+/* ===== Formularios y diálogos de cuenta ===== */
+.fld{display:block;font-weight:600;font-size:.9375rem;margin-bottom:16px}
+.fld input,.fld textarea{margin-top:8px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.fgrid .full{grid-column:1/-1}
+.acts{display:grid;gap:10px;margin-top:4px}
+.acts .btn{width:100%}
+.lnkb{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:var(--no);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.lnkb.link{color:var(--br)}
+.lnkb.muted{color:var(--mu)}
+.lnkb:hover{text-decoration-thickness:2px}
+.sep{margin:10px 0 4px}
+.dc .msg:not(:empty){padding:12px 14px;margin:0 0 16px;border-radius:var(--r-s);background:var(--sf2);color:var(--ink);font-size:.9375rem}
+.dc>.hint{font-size:.875rem}
+input:disabled{opacity:.75;cursor:not-allowed}
+dialog.brand .dh{flex-wrap:wrap;margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 24px;padding:20px var(--pad) 24px;background:var(--navy);color:#fff;border-radius:var(--r-l) var(--r-l) 0 0}
+dialog.brand .dh .mark{height:22px;width:auto;color:#fff;flex:0 0 auto}
+dialog.brand .dh h2{order:3;flex:1 0 100%;color:#fff}
+dialog.brand .dh .x{order:2;margin-left:auto;background:transparent;border-color:rgb(255 255 255/.3);color:#fff}
+dialog.brand .dh .x:hover{background:rgb(255 255 255/.1)}
+dialog.brand .dh .x:focus-visible,dialog.brand .dh :focus-visible{outline-color:var(--cel)}
+#adlg{width:min(600px,calc(100% - 24px))}
+#pdlg,#cdlg{width:min(620px,calc(100% - 24px))}
+.idcard.mini{transform:none;animation:none;margin:0 0 24px;box-shadow:0 0 0 1px rgb(142 195 222/.16),0 20px 40px -26px rgb(10 33 91/.6)}
+#pdlg>.dc>p,#cdlg>.dc>p:not(.msg){color:var(--mu)}
+#ndlg{width:min(480px,calc(100% - 24px))}
+#ndlg h2:empty{display:none}
+#ndlg .pre{color:var(--ink)}
+@media (max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 textarea{display:block;margin-top:8px;resize:vertical;min-height:120px}
 footer{border-top:1px solid var(--ln);padding:24px 0 32px;color:var(--mu);font-size:.9rem}
 .soc{display:flex;gap:2px;margin-bottom:12px}
@@ -256,8 +284,6 @@ footer{border-top:1px solid var(--ln);padding:24px 0 32px;color:var(--mu);font-s
 #fl .state{padding:12px 0}
 #fl .sk{padding:16px 0}
 @media (max-width:860px){.forum{grid-template-columns:minmax(0,1fr)}.fwrite{position:static}}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.lnkb{background:none;border:0;color:var(--no);cursor:pointer;font:inherit;font-size:.9rem;padding:0}
 /* ===== ¿Quiénes somos? ===== */
 .about{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;width:100%;margin:0 0 clamp(56px,8vw,112px);padding:clamp(24px,4vw,44px);text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r-l);font:inherit;color:var(--ink);cursor:pointer;transition:border-color .2s,background-color .2s}
 .about:hover{border-color:var(--br)}
@@ -274,9 +300,6 @@ dialog::backdrop{background:rgb(4 12 34/.62);-webkit-backdrop-filter:blur(3px);b
 .dh h2{margin:0;font-size:clamp(1.375rem,1.2rem + .8vw,1.75rem)}
 .x{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--ln);border-radius:50%;background:var(--sf);color:var(--ink);cursor:pointer;transition:background-color .15s}
 .x:hover{background:var(--sf2)}
-#cdlg .dc{position:relative;padding-top:56px}
-#cdlg .cert-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:1px solid var(--ln);border-radius:50%;background:var(--sf);color:var(--ink);font:700 24px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}
-#cdlg .cert-close:hover{background:var(--so)}
 .dc{--pad:clamp(22px,4vw,36px);padding:var(--pad)}
 .dc ul{padding-left:0;margin:0 0 24px;list-style:none}
 .dc li{position:relative;margin-bottom:.6em;padding-left:26px}
@@ -310,13 +333,6 @@ dialog::backdrop{background:rgb(4 12 34/.62);-webkit-backdrop-filter:blur(3px);b
 .cover small{color:var(--on-navy-2);font-size:.625rem;line-height:1.3}
 @media (max-width:560px){.manual{grid-template-columns:minmax(0,1fr)}.cover{width:150px}}
 @media (prefers-reduced-motion:reduce){.cover{transform:none}}
-.fld input{margin-top:8px}
-.amode{display:flex;gap:8px;margin-bottom:16px}
-.amode button{border:1px solid var(--ln);background:transparent;color:var(--ink);border-radius:99px;padding:6px 16px;font:inherit;font-weight:600;cursor:pointer}
-.amode button.on{background:var(--br);color:var(--bi);border-color:var(--br)}
-.sep{margin:14px 0 8px}
-input:disabled{opacity:.75;cursor:not-allowed}
-@media (max-width:760px){.frow{grid-template-columns:1fr}.mrow{grid-template-columns:40px 1fr}.side{grid-column:1/-1}}
 /* Barra de desplazamiento con la estética del sitio */
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:var(--bg)}
@@ -422,79 +438,62 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
  <p class="tagline"><b>IDE: Identidad, Desarrollo y Estrategia.</b> Tu identidad ya comunica. Decidí qué dice.</p>
 <button class="btn" data-act="shut">Cerrar</button>
 </div></dialog>
-<dialog id="adlg" aria-labelledby="at"><div class="dc">
- <h2 id="at">Ingresar</h2>
- <form id="aform">
+<dialog id="adlg" class="brand" aria-labelledby="at"><div class="dc">
+ <div class="dh"><svg class="mark" viewBox="0 0 1653 875" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><h2 id="at">Ingresar</h2><button class="x" type="button" data-act="shut2" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <form id="aform" class="fgrid">
   <label class="fld" id="anw" hidden>Nombre<input type="text" id="an" maxlength="40" autocomplete="given-name"></label>
-<label class="fld" id="aap" hidden>Apellido<input type="text" id="aa" maxlength="40" autocomplete="family-name"></label>
-<label class="fld" id="anr" hidden>
-  Especialidad
-  <input type="text" id="ar" maxlength="40">
-</label>
-
-<label class="fld" id="anv" hidden>
-  Slogan personal
-  <input type="text" id="av" maxlength="90" placeholder="Mi slogan es...">
-</label>
-<label class="fld">
-  Correo electrónico
-  <input
-    type="email"
-    id="ae"
-    autocomplete="email"
-    placeholder="ejemplo@gmail.com"
-    required
-  >
-</label>
-<label class="fld" id="ae2wrap" hidden>
-  Confirmar correo electrónico
-  <input
-    type="email"
-    id="ae2"
-    autocomplete="off"
-    placeholder="Volvé a escribir tu correo"
-    onpaste="return false"
-    ondrop="return false"
-    required
-  >
-</label>
-<label class="fld">
-  Contraseña
-  <input type="password" id="ap" autocomplete="current-password" minlength="6">
-</label>
-
-<label class="fld" id="ap2wrap" hidden>
-  Confirmar contraseña
-  <input type="password" id="ap2" autocomplete="new-password" minlength="6">
-</label>
-  <p id="am" class="msg" role="status"></p>
-<button class="btn" type="submit" id="asub">Ingresar</button>
-<button class="btn ghost" type="button" data-act="mode" data-m="up" id="createbtn">Crear cuenta</button>
-<button class="btn ghost" type="button" data-act="google">Continuar con Google</button>
+  <label class="fld" id="aap" hidden>Apellido<input type="text" id="aa" maxlength="40" autocomplete="family-name"></label>
+  <label class="fld" id="anr" hidden>Especialidad<input type="text" id="ar" maxlength="40" autocomplete="organization-title"></label>
+  <label class="fld" id="anv" hidden>Slogan personal<input type="text" id="av" maxlength="90" placeholder="Mi slogan es…" autocomplete="off"></label>
+  <label class="fld full">Correo electrónico<input type="email" id="ae" autofocus autocomplete="email" placeholder="ejemplo@gmail.com" required></label>
+  <label class="fld full" id="ae2wrap" hidden>Confirmar correo electrónico<input type="email" id="ae2" autocomplete="off" placeholder="Volvé a escribir tu correo" onpaste="return false" ondrop="return false" required></label>
+  <label class="fld">Contraseña<input type="password" id="ap" autocomplete="current-password" minlength="6"></label>
+  <label class="fld" id="ap2wrap" hidden>Confirmar contraseña<input type="password" id="ap2" autocomplete="new-password" minlength="6"></label>
+  <p id="am" class="msg full" role="status"></p>
+  <div class="acts full">
+   <button class="btn" type="submit" id="asub">Ingresar</button>
+   <button class="btn ghost" type="button" data-act="google">Continuar con Google</button>
+   <button class="btn ghost" type="button" data-act="mode" data-m="up" id="createbtn">Crear cuenta</button>
+  </div>
  </form>
- <p class="sep"><button type="button" class="lnkb" style="color:var(--br)" data-act="reset">Olvidé mi contraseña</button></p>
+ <p class="sep"><button type="button" class="lnkb link" data-act="reset">Olvidé mi contraseña</button></p>
  <p class="hint">Guardamos tu nombre, tu correo y tus respuestas del curso para que puedas retomarlo desde cualquier dispositivo.</p>
- <button class="btn ghost sm" type="button" data-act="shut2" style="margin-top:12px">Cerrar</button>
 </div></dialog>
-<dialog id="pdlg" aria-labelledby="pt" closedby="none"><div class="dc">
- <h2 id="pt">Completá tu tarjeta de marca</h2>
- <p>Para usar el curso, completá tu nombre y apellido, tu especialidad y tu slogan. Con eso armamos tu tarjeta de marca, que vas a recibir al finalizar el curso.</p>
- <form id="pform">
+<dialog id="pdlg" class="brand" aria-labelledby="pt" aria-describedby="pdesc" closedby="none"><div class="dc">
+ <div class="dh"><svg class="mark" viewBox="0 0 1653 875" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><h2 id="pt">Completá tu tarjeta de marca</h2></div>
+ <p id="pdesc">Para usar el curso, completá tu nombre y apellido, tu especialidad y tu slogan. Con eso armamos tu tarjeta de marca, que vas a recibir al finalizar el curso.</p>
+ <div class="idcard mini" id="pcard" data-card aria-hidden="true">
+  <div class="idc-top"><svg class="mark idc-logo" viewBox="0 0 1653 875" focusable="false"><use href="#i-logo"/></svg><span class="idc-k">Identidad, Desarrollo y Estrategia</span></div>
+  <div class="idc-id"><div class="photo" data-f="ini">?</div><div><b data-f="cn">Tu nombre</b><span class="r" data-f="cr">Tu especialidad</span></div></div>
+  <div class="idc-foot"><span class="idc-slash"></span><p data-f="cv">“Mi slogan es…”</p></div>
+ </div>
+ <form id="pform" class="fgrid">
   <label class="fld">Nombre<input type="text" id="pn" maxlength="40" autocomplete="given-name"></label>
   <label class="fld">Apellido<input type="text" id="pa" maxlength="40" autocomplete="family-name"></label>
-  <label class="fld">Especialidad<input type="text" id="pr" maxlength="40"></label>
-  <label class="fld">Slogan personal<input type="text" id="pv" maxlength="90" placeholder="Mi slogan es..."></label>
-  <p id="pm" class="msg" role="status"></p>
-  <button class="btn" type="submit">Guardar</button>
-  <button class="lnkb" type="button" data-act="out" style="color:var(--mu);margin-left:12px">Cerrar sesión</button>
+  <label class="fld full">Especialidad<input type="text" id="pr" maxlength="40" autocomplete="organization-title"></label>
+  <label class="fld full">Slogan personal<input type="text" id="pv" maxlength="90" placeholder="Mi slogan es…" autocomplete="off"></label>
+  <p id="pm" class="msg full" role="status"></p>
+  <div class="frow-act full">
+   <button class="btn" type="submit">Guardar</button>
+   <button class="lnkb muted" type="button" data-act="out">Cerrar sesión</button>
+  </div>
  </form>
 </div></dialog>
-<dialog id="cdlg" aria-labelledby="ct2" closedby="none"><div class="dc">
- <button class="cert-close" type="button" data-act="shutc" aria-label="Cerrar felicitación" title="Cerrar">×</button>
- <h2 id="ct2">¡Felicitaciones, completaste el curso!</h2>
+<dialog id="cdlg" class="brand" aria-labelledby="ct2" closedby="none"><div class="dc">
+ <div class="dh"><svg class="mark" viewBox="0 0 1653 875" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><h2 id="ct2">¡Felicitaciones, completaste el curso!</h2><button class="x cert-close" type="button" data-act="shutc" aria-label="Cerrar felicitación" title="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="idcard mini" data-card aria-hidden="true">
+  <div class="idc-top"><svg class="mark idc-logo" viewBox="0 0 1653 875" focusable="false"><use href="#i-logo"/></svg><span class="idc-k">Identidad, Desarrollo y Estrategia</span></div>
+  <div class="idc-id"><div class="photo" data-f="ini">?</div><div><b data-f="cn">Tu nombre</b><span class="r" data-f="cr">Tu especialidad</span></div></div>
+  <div class="idc-foot"><span class="idc-slash"></span><p data-f="cv">“Mi slogan es…”</p></div>
+ </div>
  <p>¡Obtuviste el 100% de respuestas correctas en los cuatro cuestionarios! Ya podés descargar tu certificado de marca personal en PDF y compartirlo.</p>
- <button class="btn" data-act="cert">Descargar mi certificado</button>
+ <button class="btn" data-act="cert" autofocus><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>Descargar mi certificado</button>
  <p id="cmsg" class="msg" role="status"></p>
+</div></dialog>
+<dialog id="ndlg" aria-labelledby="nt" aria-describedby="nx"><div class="dc">
+ <div class="dh"><h2 id="nt"></h2></div>
+ <p id="nx" class="pre"></p>
+ <button class="btn" type="button" data-act="shutn">Cerrar</button>
 </div></dialog>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -897,6 +896,7 @@ document.addEventListener("click",e=>{
  else if(k==="out"){if(au)au.signOut()}
  else if(k==="cert")cert();
  else if(k==="shutc")$("#cdlg").close();
+ else if(k==="shutn")$("#ndlg").close();
 });
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==cur&&NAV.some(n=>n[0]===h))view(h)});
 
@@ -904,7 +904,7 @@ addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==cur&&NA
 let USER=null,au=null,AM="in",ct=null,AR=false,PA=false;
 const AE={"auth/invalid-credential":"Correo o contraseña incorrectos.","auth/wrong-password":"Correo o contraseña incorrectos.","auth/user-not-found":"No hay una cuenta con ese correo.","auth/email-already-in-use":"Ese correo ya tiene una cuenta. Probá ingresar.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/invalid-email":"El correo no es válido.","auth/popup-closed-by-user":"Cerraste la ventana de Google antes de terminar.","auth/unauthorized-domain":"Este sitio no está autorizado en Firebase (Authentication, Configuración, Dominios autorizados).","auth/operation-not-allowed":"Ese método de ingreso no está activado en Firebase.","auth/too-many-requests":"Demasiados intentos. Probá más tarde.","auth/network-request-failed":"Sin conexión. Revisá tu internet."};
 const aerr=x=>AE[x&&x.code]||"No se pudo completar ("+((x&&x.code)||"error")+").";
-const gate=()=>USER?"":'<p class="msg">Ingresá para guardar tus respuestas en tu cuenta y retomarlas desde cualquier dispositivo. <button class="lnkb" style="color:var(--br)" data-act="auth">Ingresar</button></p>';
+const gate=()=>USER?"":'<p class="msg">Ingresá para guardar tus respuestas en tu cuenta y retomarlas desde cualquier dispositivo. <button class="lnkb link" data-act="auth">Ingresar</button></p>';
 const dn=()=>{if(!USER)return"";const p=P._perfil||{};return [p.n,p.a].filter(Boolean).join(" ")||USER.displayName||(USER.email||"").split("@")[0]||"Anónimo"};
 const who=()=>dn().slice(0,30);
 function lock(){
@@ -1013,7 +1013,7 @@ async function gAuth(){
   }
 
   try{
-    m.textContent="Conectando con Google...";
+    m.textContent="Conectando con Google…";
 
     const provider=new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({prompt:"select_account"});
@@ -1032,11 +1032,26 @@ async function gAuth(){
     m.textContent=aerr(error);
   }
 }
+// Aviso con el diseño del sitio (reemplaza a alert). Al cerrarse, el foco vuelve solo;
+// "despues" permite moverlo a otro lugar (por ejemplo, al campo de correo).
+let noticeAfter=null;
+function notice(titulo,texto,despues){
+ $("#nt").textContent=titulo||"";
+ $("#ndlg").setAttribute("aria-labelledby",titulo?"nt":"nx");
+ $("#nx").textContent=texto;
+ noticeAfter=despues||null;
+ if(!$("#ndlg").open)$("#ndlg").showModal();
+ $("#ndlg [data-act=shutn]").focus();
+}
+$("#ndlg").addEventListener("close",()=>{const f=noticeAfter;noticeAfter=null;if(f)setTimeout(f,0)});
+// Vista previa en vivo de la tarjeta mientras se completa el perfil (solo presentación).
+function previewProfile(){paintCard($("#pcard"),[$("#pn").value.trim(),$("#pa").value.trim()].filter(Boolean).join(" "),$("#pr").value.trim(),$("#pv").value.trim())}
+$("#pform").addEventListener("input",previewProfile);
 function askProfile(){
  const p=P._perfil||{};
  if(!USER||PA||(p.n&&p.a&&p.r&&p.v))return;
  PA=true;
- $("#pn").value=p.n||"";$("#pa").value=p.a||"";$("#pr").value=p.r||"";$("#pv").value=p.v||"";$("#pm").textContent="";
+ $("#pn").value=p.n||"";$("#pa").value=p.a||"";$("#pr").value=p.r||"";$("#pv").value=p.v||"";$("#pm").textContent="";previewProfile();
  if($("#adlg").open)$("#adlg").close();
  $("#pdlg").showModal();
 }
@@ -1115,11 +1130,10 @@ if(!$("#av").value.trim()){
 
       await au.signOut();
 
-      alert(
-  "✅ ¡Cuenta creada exitosamente!\n\n" +
-  "📩 Te enviamos un correo de verificación.\n\n" +
+      notice("¡Cuenta creada exitosamente!",
+  "Te enviamos un correo de verificación.\n\n" +
   "Revisá tu bandeja de entrada o spam y hacé clic en el enlace para activar tu cuenta.\n\n" +
-  "⚠️ No podrás ingresar a IDE hasta verificar tu correo."
+  "No podrás ingresar a IDE hasta verificar tu correo."
 );
 
       m.textContent="Cuenta creada. Revisá tu correo y verificá tu dirección antes de ingresar.";
@@ -1137,8 +1151,7 @@ if(!c.user.emailVerified){
   try{
     await c.user.sendEmailVerification();
 
-    alert(
-      "📩 Te enviamos un nuevo correo de verificación.\n\n" +
+    notice("Te enviamos un nuevo correo de verificación.",
       "Revisá tu bandeja de entrada o spam.\n\n" +
       "Después de verificarlo, volvé a iniciar sesión."
     );
@@ -1148,7 +1161,7 @@ if(!c.user.emailVerified){
   }catch(error){
     console.error("Error al reenviar verificación:", error);
 
-    alert("No pudimos reenviar el correo: " + aerr(error));
+    notice("","No pudimos reenviar el correo: " + aerr(error));
     m.textContent = aerr(error);
 
   }finally{
@@ -1173,25 +1186,24 @@ async function resetPw(){
   const m = $("#am");
 
   if(!au){
-    alert("El servicio de recuperación no está disponible.");
+    notice("","El servicio de recuperación no está disponible.");
     return;
   }
 
   const e = $("#ae").value.trim();
 
   if(!e){
-    alert("Ingresá tu correo electrónico para recuperar tu contraseña.");
-    $("#ae").focus();
+    // El foco vuelve al campo de correo al cerrar el aviso.
+    notice("","Ingresá tu correo electrónico para recuperar tu contraseña.",()=>$("#ae").focus());
     return;
   }
 
   try{
-    m.textContent = "Enviando correo de recuperación...";
+    m.textContent = "Enviando correo de recuperación…";
 
     await au.sendPasswordResetEmail(e);
 
-    alert(
-      "📩 SOLICITUD DE RECUPERACIÓN\n\n" +
+    notice("Solicitud de recuperación",
       "Si el correo corresponde a una cuenta registrada, " +
       "recibirás un enlace para crear una nueva contraseña.\n\n" +
       "Revisá tu bandeja de entrada o spam."
@@ -1204,7 +1216,7 @@ async function resetPw(){
 
     if(error.code === "auth/invalid-email"){
       m.textContent = "Ingresá un correo electrónico válido.";
-      alert("El correo electrónico ingresado no es válido.");
+      notice("","El correo electrónico ingresado no es válido.");
     }else if(error.code === "auth/too-many-requests"){
       m.textContent = "Demasiados intentos. Probá más tarde.";
     }else{
@@ -1216,9 +1228,9 @@ async function resetPw(){
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function wrapTxt(x,t,w){const out=[];let l="";t.split(/\s+/).forEach(wd=>{const n=l?l+" "+wd:wd;if(x.measureText(n).width>w&&l){out.push(l);l=wd}else l=n});if(l)out.push(l);return out}
 function cert(){
- if(!USER){alert("Ingresá con tu cuenta para descargar el certificado.");return}
- if(!progressReady){alert("Estamos recuperando tu progreso. Probá de nuevo en unos segundos.");return}
- if(!allDone()){alert("Tenés que aprobar los cuatro módulos con 5 de 5 respuestas correctas para descargar el certificado.");return}
+ if(!USER){notice("","Ingresá con tu cuenta para descargar el certificado.");return}
+ if(!progressReady){notice("","Estamos recuperando tu progreso. Probá de nuevo en unos segundos.");return}
+ if(!allDone()){notice("","Tenés que aprobar los cuatro módulos con 5 de 5 respuestas correctas para descargar el certificado.");return}
  const msg=$("#cmsg"),p=P._perfil||{},nombre=dn(),esp=p.r||"",slo=p.v||"";
  const W=1600,H=1000,c=document.createElement("canvas");c.width=W;c.height=H;
  const x=c.getContext("2d"),F="Arial, Helvetica, sans-serif";
@@ -1247,7 +1259,7 @@ function cert(){
  const slug=nombre.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"")||"alumno";
  if(!window.jspdf || !window.jspdf.jsPDF){
   if(msg)msg.textContent="No se pudo cargar el generador de PDF. Revisá tu conexión y volvé a intentar.";
-  alert("No se pudo cargar el generador PDF. Revisá tu conexión y volvé a intentar.");
+  notice("","No se pudo cargar el generador PDF. Revisá tu conexión y volvé a intentar.");
   return;
  }
  try{
@@ -1261,7 +1273,7 @@ function cert(){
  }catch(err){
   console.error("Error al generar el certificado PDF:",err);
   if(msg)msg.textContent="No se pudo generar el PDF. Intentá nuevamente.";
-  alert("No se pudo generar el certificado PDF. Revisá la consola (F12) para ver el error.");
+  notice("","No se pudo generar el certificado PDF. Revisá la consola (F12) para ver el error.");
  }
 }
 // Bloquea Escape: el pop-up se cierra solo con la X o tras descargar el PDF.

@@ -32,7 +32,7 @@
   async signOut(){ current = null; log.push(["signOut"]); emit() },
   async signInWithEmailAndPassword(e, p){
    log.push(["signIn", e]);
-   if (p === "mala") throw { code: "auth/invalid-credential" };
+   if (String(p).startsWith("mala")) throw { code: "auth/invalid-credential" };
    current = mkUser({ ...(S.signInAs || S.user || {}), email: e }); emit();
    return { user: current };
   },

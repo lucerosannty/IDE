@@ -184,6 +184,85 @@ test("foro: con sesión publica, contador de caracteres y mensaje ¡Publicado!",
  await ctx.close();
 });
 
+/* ---------- Cuenta, perfil y avisos ---------- */
+test("registro: pide nombre, apellido, especialidad y slogan; guarda el perfil, verifica y cierra sesión", async ({ open }) => {
+ const { page, ctx } = await open();
+ await page.click("#authbtn"); await page.click("#createbtn");
+ assert(await page.textContent("#at") === "Crear cuenta", "título no cambió");
+ for (const id of ["#an", "#aa", "#ar", "#av", "#ae2", "#ap2"]) assert(await page.locator(id).isVisible(), id + " no visible");
+ await page.fill("#an", "Ana"); await page.fill("#aa", "Pérez"); await page.fill("#ar", "Diseñadora"); await page.fill("#av", "Diseño con propósito");
+ await page.fill("#ae", "ana@example.test"); await page.fill("#ae2", "otra@example.test"); await page.fill("#ap", "secreto1"); await page.fill("#ap2", "secreto1");
+ await page.click("#asub");
+ assert(await page.textContent("#am") === "Los correos electrónicos no coinciden.", "validación de correo: " + await page.textContent("#am"));
+ await page.fill("#ae2", "ana@example.test"); await page.click("#asub");
+ await page.waitForFunction(() => document.querySelector("#ndlg").open);
+ assert(await page.textContent("#nt") === "¡Cuenta creada exitosamente!", "título del aviso");
+ assert(!(await page.textContent("#nx")).match(/[✅📩⚠]/u), "quedaron emojis");
+ assert(await page.evaluate(() => document.activeElement.dataset.act) === "shutn", "foco no en Cerrar del aviso");
+ const log = await page.evaluate(() => window.__LOG.map(l => l[0]));
+ assert(["createUser", "updateProfile", "usuarios.set", "sendEmailVerification", "signOut"].every(x => log.includes(x)), "secuencia: " + log);
+ const set = await page.evaluate(() => window.__LOG.find(l => l[0] === "usuarios.set"));
+ assert(JSON.stringify(set[2].p._perfil) === JSON.stringify({ n: "Ana", a: "Pérez", r: "Diseñadora", v: "Diseño con propósito" }), "perfil: " + JSON.stringify(set[2].p));
+ await page.keyboard.press("Escape");
+ assert(!(await page.locator("#ndlg").evaluate(d => d.open)), "Esc no cerró el aviso");
+ assert(await page.textContent("#am") === "Cuenta creada. Revisá tu correo y verificá tu dirección antes de ingresar.", "mensaje final");
+ assert(await page.textContent("#at") === "Ingresar", "no volvió a modo ingreso");
+ await ctx.close();
+});
+test("ingreso con contraseña incorrecta muestra el error", async ({ open, errors }) => {
+ const { page, ctx } = await open();
+ await page.click("#authbtn");
+ assert(await page.evaluate(() => document.activeElement.id) === "ae", "foco inicial no en el correo");
+ await page.fill("#ae", "x@example.test"); await page.fill("#ap", "malamala"); await page.click("#asub");
+ await page.waitForFunction(() => document.querySelector("#am").textContent.includes("incorrectos"));
+ errors.splice(0);
+ await ctx.close();
+});
+test("correo sin verificar: reenvía verificación, avisa y cierra sesión", async ({ open }) => {
+ const { page, ctx } = await open({ scenario: { signInAs: { uid: "u9", emailVerified: false } } });
+ await page.click("#authbtn"); await page.fill("#ae", "nv@example.test"); await page.fill("#ap", "secreto1"); await page.click("#asub");
+ await page.waitForFunction(() => document.querySelector("#ndlg").open);
+ assert(await page.textContent("#nt") === "Te enviamos un nuevo correo de verificación.", "aviso");
+ await page.waitForFunction(() => window.__LOG.some(l => l[0] === "signOut"));
+ assert(await page.textContent("#authbtn") === "Ingresar", "quedó con sesión");
+ await ctx.close();
+});
+test("Olvidé mi contraseña sin correo: aviso y el foco vuelve al campo de correo", async ({ open }) => {
+ const { page, ctx } = await open();
+ await page.click("#authbtn"); await page.click("[data-act=reset]");
+ await page.waitForFunction(() => document.querySelector("#ndlg").open);
+ assert(await page.getAttribute("#ndlg", "aria-labelledby") === "nx", "sin título debería etiquetarse con el texto");
+ await page.click("[data-act=shutn]");
+ await page.waitForFunction(() => document.activeElement.id === "ae");
+ await page.fill("#ae", "a@example.test"); await page.click("[data-act=reset]");
+ await page.waitForFunction(() => document.querySelector("#nt").textContent === "Solicitud de recuperación");
+ await ctx.close();
+});
+test("Google: exento de verificación", async ({ open }) => {
+ const { page, ctx } = await open({ scenario: { signInAs: null, user: null } });
+ await page.click("#authbtn");
+ await page.evaluate(() => { window.__STUB.user = { uid: "g1", email: "g@example.test", emailVerified: false, displayName: "Gabi Gómez" } });
+ await page.click("[data-act=google]");
+ await page.waitForFunction(() => document.querySelector("#authbtn").textContent === "Salir");
+ await ctx.close();
+});
+test("perfil incompleto: diálogo obligatorio (Esc no lo cierra), vista previa en vivo y guardado", async ({ open }) => {
+ const { page, ctx } = await open({ scenario: { user: USER, doc: { p: {} } } });
+ await page.waitForFunction(() => document.querySelector("#pdlg").open);
+ await page.keyboard.press("Escape");
+ assert(await page.locator("#pdlg").evaluate(d => d.open), "Esc cerró el perfil");
+ await page.fill("#pn", "Martina"); await page.fill("#pa", "Gattoni"); await page.fill("#pr", "Comunicadora");
+ assert(await page.textContent("#pcard [data-f=cn]") === "Martina Gattoni", "vista previa nombre");
+ assert(await page.textContent("#pcard [data-f=ini]") === "MG", "vista previa iniciales");
+ await page.click("#pform [type=submit]");
+ assert(await page.textContent("#pm") === "Completá tu nombre, tu apellido, tu especialidad y tu slogan.", "validación");
+ await page.fill("#pv", "Conecto marcas con personas");
+ await page.click("#pform [type=submit]");
+ await page.waitForFunction(() => !document.querySelector("#pdlg").open);
+ assert(await page.textContent("#cv") === "“Conecto marcas con personas”", "tarjeta del hero no actualizada");
+ await ctx.close();
+});
+
 /* @@MAS_TESTS@@ */
 
 await run();
