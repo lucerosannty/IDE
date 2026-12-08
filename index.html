@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem("ide-splash"))d.classList.add("nosplash");else sessionStorage.setItem("ide-splash","1")}catch(e){}if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver"in window)d.classList.add("motion")})()</script>
 <title>IDE — Identidad, Desarrollo y Estrategia</title>
 <meta name="description" content="IDE (Identidad, Desarrollo y Estrategia) te acompaña en cuatro módulos para que analices tu presencia digital, descubras tu diferencial y conviertas lo que sabés en una marca personal con estrategia propia.">
 <meta name="theme-color" content="#FFFFFF">
@@ -128,8 +129,7 @@ main:focus{outline:none}
 .idc-foot{display:flex;align-items:flex-start;gap:12px}
 .idc-slash{flex:0 0 auto;width:clamp(22px,7cqi,36px);height:clamp(8px,2.4cqi,12px);margin-top:.5em;background:var(--cel);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
 .idcard p{margin:0;color:var(--on-navy-2);font:italic 400 clamp(.9375rem,3.6cqi,1.1875rem)/1.4 var(--ff-t);overflow-wrap:anywhere}
-@media (prefers-reduced-motion:no-preference){.hero .idcard{animation:card-in .8s var(--ease) .1s both}}
-@keyframes card-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes card-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
 .hint,.msg,.side small{color:var(--mu)}
 .hint{font-size:.9375rem;margin:0;line-height:1.55}
 .hero .pv .hint{max-width:36em;font-size:.9375rem;line-height:1.55}
@@ -354,9 +354,99 @@ dialog::backdrop{background:rgb(17 26 46/.45)}
 dialog::-webkit-scrollbar-track{background:var(--sf)}
 dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--ln) var(--bg)}dialog{scrollbar-color:var(--ln) var(--sf)}}
+
+/* ===== Movimiento y vidrio ===== */
+:root{--intro:.1s}
+html.motion:not(.nosplash){--intro:.95s}
+/* Splash (una vez por sesión) */
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:sp-out .4s var(--ease) .85s forwards}
+.nosplash .splash{display:none}
+.sp-in{display:grid;justify-items:center;gap:24px;animation:sp-zoom .4s var(--ease) .85s forwards}
+.sp-logo{width:clamp(110px,18vw,150px);height:auto;color:var(--ink);overflow:visible}
+.sp-l{clip-path:inset(0 100% 0 0);animation:sp-wipe .55s var(--ease) .05s forwards}
+.sp-s{fill:var(--cel);opacity:0;transform:translateX(-320px);animation:sp-slash .4s var(--ease) .4s forwards}
+.sp-bar{display:block;width:120px;height:2px;border-radius:2px;background:var(--ln);overflow:hidden}
+.sp-bar i{display:block;height:100%;background:var(--br);transform:scaleX(0);transform-origin:0 50%;animation:sp-load .8s var(--ease) .05s forwards}
+@keyframes sp-wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes sp-slash{to{opacity:1;transform:none}}
+@keyframes sp-load{to{transform:scaleX(1)}}
+@keyframes sp-zoom{to{transform:scale(1.06)}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.splash{display:none}}
+/* Aura suave detrás del hero para que el vidrio se lea */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 58% at 76% 42%,rgb(142 195 222/.6),transparent 70%),radial-gradient(32% 48% at 16% 84%,rgb(142 195 222/.4),transparent 70%),radial-gradient(26% 40% at 56% 90%,rgb(18 48 127/.12),transparent 70%);filter:blur(24px)}
+/* Botones de vidrio */
+.btn{position:relative;overflow:hidden;isolation:isolate;border:1px solid rgb(255 255 255/.22);border-radius:12px;background:linear-gradient(180deg,rgb(255 255 255/.2),rgb(255 255 255/0) 55%),color-mix(in srgb,var(--br) 90%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);box-shadow:inset 0 1px 0 rgb(255 255 255/.35),inset 0 -1px 0 rgb(0 0 0/.18),0 8px 20px -10px color-mix(in srgb,var(--br) 70%,transparent);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .2s}
+.btn:hover{background:linear-gradient(180deg,rgb(255 255 255/.26),rgb(255 255 255/0) 60%),var(--br);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 -1px 0 rgb(0 0 0/.18),0 12px 26px -12px color-mix(in srgb,var(--br) 80%,transparent)}
+.btn.ghost{background:color-mix(in srgb,var(--sf) 55%,transparent);color:var(--br);border-color:color-mix(in srgb,var(--br) 22%,transparent);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 6px 18px -12px rgb(17 26 46/.35)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--sf) 75%,transparent);border-color:color-mix(in srgb,var(--br) 45%,transparent)}
+.btn.ok{background:linear-gradient(180deg,rgb(255 255 255/.2),rgb(255 255 255/0) 55%),var(--ok);border-color:rgb(255 255 255/.22)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgb(255 255 255/.32) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.x,.about .go,.soc a{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.x{background:color-mix(in srgb,var(--sf) 60%,transparent);box-shadow:inset 0 1px 0 rgb(255 255 255/.7)}
+/* Header de vidrio */
+.hdr{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8)}
+.nav-menu{background:color-mix(in srgb,var(--sf) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+@media (max-width:760px){.nav-list{background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
+/* Tarjeta: brillo que sigue al puntero */
+.idcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgb(255 255 255/.18),transparent 45%);opacity:0;transition:opacity .35s}
+@media (prefers-reduced-motion:no-preference){
+ .btn:hover{transform:translateY(-1px)}
+ .btn:active{transform:translateY(0) scale(.98)}
+ .btn:hover::after{transform:translateX(120%);transition:transform .7s var(--ease)}
+ /* Entrada del hero, después de la splash */
+ .hero>div:first-child>*{animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--intro) + var(--d,0)*110ms)}
+ .hero>div:first-child>:nth-child(2){--d:1}
+ .hero>div:first-child>:nth-child(3){--d:2}
+ .hero .idcard{animation:card-in .9s var(--ease) backwards;animation-delay:calc(var(--intro) + .2s)}
+ .hero .hint{animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--intro) + .4s)}
+ .motion .hero .idcard{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+ .motion .hero .idcard:hover::after{opacity:1}
+ /* Aparición al hacer scroll */
+ .motion .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+ .motion .rv.in{opacity:1;transform:none}
+ /* Subrayado del menú que se desliza */
+ @media (min-width:761px){
+  .nav-list>li>a::after,.nav-mod::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--br);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+  .nav-list>li>a:hover::after,.nav-mod:hover::after,.nav-list>li>a[aria-current=page]::after,.nav-mod.on::after{transform:scaleX(1)}
+ }
+ .nav-list a,.nav-mod{transition:color .2s,background-color .2s}
+ /* Flecha de ¿Quiénes somos? */
+ .about .go{transition:transform .35s var(--ease),background-color .25s,color .25s}
+ .about:hover .go{transform:translateX(6px)}
+ /* Acordeón con altura animada */
+ :root{interpolate-size:allow-keywords}
+ .qa::details-content{block-size:0;overflow:hidden;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
+ .qa[open]::details-content{block-size:auto}
+ .qa[open] p{animation:rise .4s var(--ease) backwards}
+ /* Cuestionario */
+ .opt{transition:border-color .2s,background-color .2s,transform .2s var(--ease)}
+ .opt:active{transform:scale(.99)}
+ .opt input:checked{animation:radio-pop .3s var(--ease)}
+ .res:not(:empty){animation:rise .45s var(--ease)}
+ /* Progreso: el check se dibuja */
+ .progress-module.approved .progress-mark{animation:mark-pop .45s var(--ease) backwards}
+ .progress-module.approved .progress-mark path{stroke-dasharray:22;animation:draw .5s var(--ease) .15s backwards}
+ .progress-module{transition:background-color .25s,transform .3s var(--ease)}
+ .progress-module:hover{transform:translateY(-2px)}
+ /* Diálogos */
+ dialog[open]::backdrop{animation:fade .3s ease}
+ /* Transición entre pantallas (View Transitions) */
+ .hdr{view-transition-name:hdr}
+ ::view-transition-old(root){animation:fade .18s ease reverse both}
+ ::view-transition-new(root){animation:vt-in .4s var(--ease) both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes radio-pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:none}}
+@keyframes mark-pop{from{transform:scale(.4);opacity:0}}
+@keyframes draw{from{stroke-dashoffset:22}}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 1653 875" focusable="false"><path class="sp-l" fill="currentColor" fill-rule="evenodd" d="M0 0h179v875H0zM263 0h309c288 0 431 180 431 437.5S860 875 572 875H263zM444 156v565h123c165 0 255-105 255-283S732 156 567 156zM1057 0h596v151h-416v208h384v148h-384v217h416v151h-596z"/><path class="sp-s" d="M1024 345h269l-41 157h-228z"/></svg><span class="sp-bar"><i></i></span></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
  <symbol id="i-logo" viewBox="0 0 1653 875"><path fill="currentColor" fill-rule="evenodd" d="M0 0h179v875H0zM263 0h309c288 0 431 180 431 437.5S860 875 572 875H263zM444 156v565h123c165 0 255-105 255-283S732 156 567 156zM1057 0h596v151h-416v208h384v148h-384v217h416v151h-596z"/><path style="fill:var(--cel)" d="M1024 345h269l-41 157h-228z"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -855,7 +945,7 @@ function view(r){
   if(m&&!lk&&!loading)document.querySelectorAll("#app textarea").forEach(t=>t.value=st(m.id).f[t.dataset.k]||"")}
  window.scrollTo(0,0);
 }
-function go(r){try{history.replaceState(null,"",r==="inicio"?location.pathname+location.search:"#"+r)}catch(e){}closeMenus();view(r)}
+function go(r){try{history.replaceState(null,"",r==="inicio"?location.pathname+location.search:"#"+r)}catch(e){}closeMenus();if(document.startViewTransition&&!RM.matches&&r!==cur)document.startViewTransition(()=>view(r));else view(r)}
 
 function grade(m){
  if(!m)return;
@@ -1407,8 +1497,21 @@ function paintCard(c,n,r,v){
     : "?";
 }
 
+// ===== Movimiento (se desactiva con prefers-reduced-motion) =====
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const splash=$("#splash");
+if(splash){if(RM.matches||document.documentElement.classList.contains("nosplash"))splash.remove();else splash.addEventListener("animationend",e=>{if(e.animationName==="sp-out")splash.remove()})}
+const RV=".jr>div,.about,.end-h,.progress-module,.end>.row,.mh,.video,.cap,.faqg,.fp,.pn";
+const rvIO=document.documentElement.classList.contains("motion")?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvIO.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"}):null;
+function reveal(){if(!rvIO)return;document.querySelectorAll(RV).forEach(el=>{if(el.classList.contains("rv"))return;const sib=[...el.parentElement.children].filter(x=>x.matches(RV));el.style.setProperty("--i",Math.min(Math.max(sib.indexOf(el),0),6));el.classList.add("rv");rvIO.observe(el)})}
+if(rvIO){new MutationObserver(reveal).observe($("#main"),{childList:true,subtree:true})}
+const heroCard=$(".hero .idcard");
+if(heroCard&&rvIO&&matchMedia("(pointer:fine)").matches){
+ heroCard.addEventListener("pointermove",e=>{const r=heroCard.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;heroCard.style.setProperty("--ry",((x-.5)*9).toFixed(2)+"deg");heroCard.style.setProperty("--rx",((.5-y)*9).toFixed(2)+"deg");heroCard.style.setProperty("--mx",(x*100).toFixed(1)+"%");heroCard.style.setProperty("--my",(y*100).toFixed(1)+"%")});
+ heroCard.addEventListener("pointerleave",()=>{heroCard.style.setProperty("--rx","0deg");heroCard.style.setProperty("--ry","0deg")});
+}
 const h0=location.hash.slice(1);
-view(NAV.some(n=>n[0]===h0)?h0:"inicio");bind();
+view(NAV.some(n=>n[0]===h0)?h0:"inicio");bind();reveal();
 </script>
 </body>
 </html>
