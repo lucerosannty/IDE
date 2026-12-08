@@ -287,13 +287,29 @@ dialog::backdrop{background:rgb(4 12 34/.62);-webkit-backdrop-filter:blur(3px);b
 #dlg h3{margin-top:1.6em;color:var(--ink)}
 .tagline{margin:1.6em 0 24px;padding-top:18px;border-top:1px solid var(--ln);color:var(--mu)}
 .tagline b{color:var(--ink)}
+/* ===== Preguntas frecuentes ===== */
+.faqg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px clamp(24px,5vw,64px);padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--ln)}
+.faqg h2{margin-top:14px;font-size:clamp(1.25rem,1.1rem + .6vw,1.625rem);position:sticky;top:calc(var(--hdr-h) + 24px);align-self:start}
 .qa{border-bottom:1px solid var(--ln)}
-.qa:last-child{border-bottom:0}
-.qa summary{cursor:pointer;font-weight:700;padding:14px 32px 14px 0;list-style:none;position:relative}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;list-style:none;cursor:pointer;font:600 clamp(1rem,.97rem + .2vw,1.0938rem)/1.4 var(--ff-t);transition:color .15s}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:1.5rem;color:var(--br)}
-.qa[open] summary::after{content:"\2212"}
-.qa p{color:var(--mu);margin:0 0 16px}
+.qa summary:hover{color:var(--br)}
+.qa summary .ico{flex:0 0 auto;color:var(--br);transition:transform .25s var(--ease)}
+.qa[open] summary .ico{transform:rotate(180deg)}
+.qa p{color:var(--mu);margin:0 0 20px;max-width:62ch}
+@media (prefers-reduced-motion:no-preference){.qa[open] p{animation:pop .25s var(--ease)}}
+@media (max-width:760px){.faqg{grid-template-columns:minmax(0,1fr)}.faqg h2{position:static}}
+/* ===== Mi manual ===== */
+.manual{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.manual h2{margin-top:0}
+.manual p{color:var(--mu);max-width:40em;margin-bottom:24px}
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:clamp(150px,20vw,210px);aspect-ratio:.77;padding:18px;border-radius:var(--r-s);background:var(--navy);color:#fff;text-align:center;box-shadow:0 2px 4px rgb(10 33 91/.2),0 24px 40px -24px rgb(10 33 91/.6);transform:rotate(-2deg)}
+.cover .mark{width:60%;height:auto;margin-bottom:22%}
+.cover i{display:block;width:30%;height:3px;background:var(--cel)}
+.cover b{font:600 .875rem/1.2 var(--ff-d)}
+.cover small{color:var(--on-navy-2);font-size:.625rem;line-height:1.3}
+@media (max-width:560px){.manual{grid-template-columns:minmax(0,1fr)}.cover{width:150px}}
+@media (prefers-reduced-motion:reduce){.cover{transform:none}}
 .fld input{margin-top:8px}
 .amode{display:flex;gap:8px;margin-bottom:16px}
 .amode button{border:1px solid var(--ln);background:transparent;color:var(--ink);border-radius:99px;padding:6px 16px;font:inherit;font-weight:600;cursor:pointer}
@@ -811,7 +827,7 @@ const loadingState=t=>'<section class="cap state" aria-busy="true"><p class="msg
 function upd(m){const c=$("#chips");if(c){c.innerHTML=chips(m);$("#mb").style.width=pct(m)+"%"}}
 
 function manual(){
- return `<section class="mh"><h1>Mi manual</h1><p class="lead">Material de estudio del curso.</p></section><section class="cap ent"><h2>Manual teórico</h2><p>Material de estudio por clase: la teoría detrás de cada módulo, con sus autores de referencia, ideas para llevarte y bibliografía.</p><a class="btn" href="Manual_teorico_Marca_personal.pdf" target="_blank" rel="noopener">Abrir el manual en PDF</a></section>`;
+ return `<section class="mh"><h1>Mi manual</h1><p class="lead">Material de estudio del curso.</p></section><section class="cap manual"><div class="cover" aria-hidden="true"><svg class="mark" viewBox="0 0 1653 875" focusable="false"><use href="#i-logo"/></svg><i></i><b>Manual teórico</b><small>Marca personal en la era digital</small></div><div><h2>Manual teórico</h2><p>Material de estudio por clase: la teoría detrás de cada módulo, con sus autores de referencia, ideas para llevarte y bibliografía.</p><a class="btn" href="Manual_teorico_Marca_personal.pdf" target="_blank" rel="noopener">${ico("doc")}Abrir el manual en PDF</a></div></section>`;
 }
 
 function view(r){
@@ -1321,7 +1337,7 @@ $("#dlg").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTa
 // Preguntas frecuentes
 const FAQ=[{"t": "Acceso y funcionamiento del curso", "q": [["¿Cómo accedo a las clases y al material de estudio?", "Una vez que ingreses a la plataforma con tu usuario, vas a encontrar un panel de control muy intuitivo. En la sección principal tendrás disponibles los videos explicativos de cada clase ordenados por módulo. Justo debajo de cada reproductor, vas a encontrar los enlaces directos para visualizar y leer las lecturas teóricas complementarias que refuerzan los conceptos de ese video."], ["¿Cómo funcionan las evaluaciones del curso?", "Para asegurarnos de que estás incorporando los conceptos clave, al finalizar cada etapa te encontrarás con una evaluación. Estas se realizan de forma sencilla a través de cuestionarios integrados mediante Google Forms. No buscan ser un examen estricto, sino una herramienta de autoevaluación y repaso para que puedas asentar los conocimientos antes de avanzar al siguiente nivel de la estrategia."], ["¿El curso tiene un tiempo límite para completarse?", "Entendemos que cada emprendedor tiene sus propios tiempos y rutinas, por lo que el curso no tiene una fecha de vencimiento. Podés avanzar completamente a tu propio ritmo, pausar, tomar notas y retomar cuando lo necesites. Una vez que te inscribís, el acceso a todas las clases en video y a los materiales teóricos es ilimitado."], ["¿Puedo cursar desde el celular o una tablet?", "¡Totalmente! La plataforma de IDE está diseñada para adaptarse a cualquier pantalla. Esto significa que podés ver los videos, leer los materiales teóricos y completar los formularios de evaluación desde tu celular o tablet con total comodidad, aprovechando cualquier momento libre que tengas en tu día."], ["¿Qué hago si tengo dudas técnicas o no puedo ingresar a la plataforma?", "Si experimentás algún problema con tu contraseña, la reproducción de los videos o el acceso a los formularios de evaluación, no te preocupes. En esta misma web vas a encontrar un formulario de contacto directo con nuestro equipo de soporte técnico. Nos escribís detallando tu inconveniente y te vamos a estar ayudando a resolverlo a la brevedad."]]}, {"t": "Temario y contenido (IDE)", "q": [["¿Qué significa exactamente el método IDE?", "IDE es la sigla que resume el camino que vamos a transitar juntos: Identidad, Desarrollo y Estrategia. Es una metodología pensada para que descubras quién sos profesionalmente, desarrolles tu propuesta de valor única y apliques una estrategia sólida para comunicarlo en el mundo digital sin perder tu esencia."], ["¿Cuántos módulos tiene el curso y cómo están estructurados?", "El recorrido está estructurado en 4 módulos centrales que funcionan como un paso a paso progresivo. Empezamos desde la base de tu identidad y el autoconocimiento digital, pasamos por la definición de tu mensaje, y terminamos en la parte más táctica: cómo planificar, estructurar tu contenido y publicarlo de forma inteligente."], ["¿Necesito conocimientos previos en marketing o redes sociales para empezar?", "No hace falta tener ninguna experiencia previa. El curso está diseñado desde cero, con un lenguaje claro y directo. Tanto si recién estás pensando en abrirte una cuenta profesional, como si ya publicás contenido pero sentís que no tenés un rumbo claro, vas a encontrar las herramientas necesarias para ordenar tus ideas."], ["¿En qué plataformas o redes sociales se enfoca la estrategia?", "Los conceptos de marca personal, identidad y propuesta de valor que vemos en las clases son universales y te van a servir para cualquier ámbito. Sin embargo, toda la bajada práctica, la planificación de contenido y los formatos que analizamos a lo largo del curso están enfocados principalmente en potenciar tu presencia en Instagram y TikTok."], ["¿Aprenderé a usar Inteligencia Artificial para mi marca?", "Sí, el curso contempla el uso de estas nuevas tecnologías a tu favor. En los módulos de planificación vas a aprender a utilizar la inteligencia artificial como una aliada para optimizar tu tiempo. Te enseñaremos a usarla para generar ideas, estructurar tu calendario de contenidos y agilizar tus procesos creativos sin que tu marca pierda autenticidad."], ["¿Qué tipo de material teórico voy a encontrar además de los videos?", "Sabemos que el video es clave, pero a veces se necesita leer para fijar los conceptos. Por eso, diseñamos lecturas teóricas que son dinámicas y directas. Funcionan como documentos de apoyo que profundizan en lo que hablamos en los videos y te brindan ejercicios claros para que apliques la teoría directamente a la realidad de tu perfil."], ["¿Al terminar el curso ya tendré mi marca personal armada?", "El resultado final depende de tu compromiso con las actividades propuestas. Si ves todas las clases, realizás las lecturas y completás las evaluaciones, vas a terminar el curso con una identidad digital clara. Te irás con una estrategia de contenidos armada y lista para empezar a dejar de “publicar por publicar” y empezar a comunicar con propósito."]]}];
 function faq(){
- return `<section class="mh"><h1>Preguntas frecuentes</h1><p class="lead">Todo lo que necesitás saber antes de empezar el curso.</p></section>`+FAQ.map(g=>`<section class="cap"><h2>${g.t}</h2>${g.q.map(([q,a])=>`<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>`).join("");
+ return `<section class="mh"><h1>Preguntas frecuentes</h1><p class="lead">Todo lo que necesitás saber antes de empezar el curso.</p></section>`+FAQ.map((g,i)=>`<section class="faqg" aria-labelledby="faq-${i}"><h2 id="faq-${i}">${g.t}</h2><div>${g.q.map(([q,a])=>`<details class="qa"><summary><span>${q}</span>${ico("chev")}</summary><p>${a}</p></details>`).join("")}</div></section>`).join("");
 }
 
 // Tarjeta de marca en vivo
