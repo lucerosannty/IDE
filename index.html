@@ -88,7 +88,7 @@ main:focus{outline:none}
 }
 /* ===== Hero ===== */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center;padding:clamp(40px,7vw,104px) 0 clamp(56px,8vw,112px)}
-.hero h1{margin-bottom:.45em}
+.hero h1{margin-bottom:.45em;font-size:clamp(2.25rem,1.3rem + 3.4vw,3.5rem)}
 .hero p,.lead{color:var(--mu);font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.55;max-width:34em}
 .cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:32px}
 /* ===== Botones ===== */
@@ -102,10 +102,10 @@ main:focus{outline:none}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 /* ===== Tarjeta de identidad (pieza protagonista) ===== */
 .pv{display:grid;gap:22px;perspective:1600px}
-.idcard{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.6;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,5cqi,24px);padding:clamp(20px,7.5cqi,40px);color:var(--on-navy);background:var(--navy);border-radius:var(--r-l);box-shadow:0 0 0 1px rgb(142 195 222/.16),0 2px 4px rgb(10 33 91/.18),0 40px 70px -36px rgb(10 33 91/.6);transform:rotateY(-10deg) rotateX(5deg) rotateZ(-1.2deg);transition:transform .7s var(--ease)}
+.idcard{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.6;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,5cqi,24px);padding:clamp(20px,7.5cqi,40px);color:var(--on-navy);background:var(--navy);border-radius:var(--r-l);box-shadow:0 0 0 1px rgb(142 195 222/.16),0 2px 4px rgb(10 33 91/.18),0 40px 70px -36px rgb(10 33 91/.6);transform:rotateY(10deg) rotateX(5deg) rotateZ(-1.2deg);transition:transform .7s var(--ease)}
 .idcard::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(130% 110% at 100% 0%,var(--navy-2),transparent 62%)}
 .idcard::after{content:"";position:absolute;inset:clamp(8px,2.6cqi,14px);border:1px solid rgb(255 255 255/.13);border-radius:calc(var(--r-l) - 10px);pointer-events:none}
-.pv:hover .idcard{transform:rotateY(-4deg) rotateX(2deg)}
+.pv:hover .idcard{transform:rotateY(4deg) rotateX(2deg)}
 .idc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .idc-logo{height:clamp(18px,6.4cqi,32px);width:auto;color:#fff}
 .idc-k{color:var(--on-navy-2);font:500 clamp(.6875rem,2.7cqi,.8125rem)/1.2 var(--ff-t);letter-spacing:.01em;text-align:right}
@@ -117,11 +117,12 @@ main:focus{outline:none}
 .idc-slash{flex:0 0 auto;width:clamp(22px,7cqi,36px);height:clamp(8px,2.4cqi,12px);margin-top:.5em;background:var(--cel);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
 .idcard p{margin:0;color:var(--on-navy-2);font:italic 400 clamp(.9375rem,3.6cqi,1.1875rem)/1.4 var(--ff-t);overflow-wrap:anywhere}
 @media (prefers-reduced-motion:no-preference){.hero .idcard{animation:card-in 1.1s var(--ease) .15s both}}
-@keyframes card-in{from{opacity:0;transform:translateY(28px) rotateY(-28deg) rotateX(14deg) rotateZ(-3deg)}}
+@keyframes card-in{from{opacity:0;transform:translateY(28px) rotateY(28deg) rotateX(14deg) rotateZ(-3deg)}}
 @media (prefers-reduced-motion:reduce){.idcard,.pv:hover .idcard{transform:none;transition:none}}
 .hint,.msg,.side small{color:var(--mu)}
 .hint{font-size:.9375rem;margin:0;line-height:1.55}
 .hero .pv .hint{max-width:36em;font-size:.9375rem;line-height:1.55}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero h1{max-width:14ch}.pv{max-width:560px}}
 /* ===== Campos ===== */
 input[type=text],input[type=email],input[type=password],textarea,select{width:100%;min-height:48px;border:1.5px solid var(--ln-s);border-radius:var(--r-s);padding:11px 14px;background:var(--sf);color:var(--ink);font:400 1rem/1.4 var(--ff-t);transition:border-color .15s,box-shadow .15s}
 input::placeholder,textarea::placeholder{color:var(--mu);opacity:1}
@@ -140,19 +141,36 @@ input[aria-invalid=true]{border-color:var(--no)}
 .bar{height:8px;background:var(--so);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .3s}
 /* Indicadores de progreso por módulo (sin porcentajes) */
-.progress-modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 12px}
-.progress-module{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:124px;padding:16px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
-.progress-module:hover{border-color:var(--br);transform:translateY(-2px)}
-.progress-module.approved{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--sf))}
-.progress-module-name{font-weight:750;line-height:1.4}
-.progress-status{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:.9rem;font-weight:700}
+/* ===== Tu progreso ===== */
+.end{padding-bottom:clamp(56px,8vw,112px)}
+.end-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:20px}
+.end-h h2{margin:0}
+.progress-modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r-l);overflow:hidden}
+.progress-module{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:150px;padding:28px 24px 22px;color:var(--ink);text-decoration:none;border-left:1px solid var(--ln);transition:background-color .2s}
+.progress-module:first-child{border-left:0}
+.progress-module::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--ln);transition:background-color .3s}
+.progress-module.approved::before{background:var(--ok)}
+.progress-module:hover{background:var(--sf2)}
+.progress-module:focus-visible{outline-offset:-4px;border-radius:var(--r-l)}
+.progress-module-name{font:600 clamp(1.125rem,1rem + .5vw,1.375rem)/1.2 var(--ff-d);letter-spacing:-.015em}
+.progress-status{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:.9375rem;font-weight:600}
 .progress-module.approved .progress-status{color:var(--ok)}
-.progress-mark{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border:1px solid var(--ln);border-radius:50%;background:var(--so);color:var(--mu);font-weight:900;line-height:1}
-.progress-module.approved .progress-mark{background:var(--ok);border-color:var(--ok);color:#fff}
-.progress-summary{margin:0 0 20px;color:var(--mu);font-size:.95rem}
-@media(max-width:760px){.progress-modules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:390px){.progress-modules{grid-template-columns:1fr}}
-.end{padding-bottom:40px}
+.progress-mark{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;color:var(--mu)}
+.progress-mark .ico{width:22px;height:22px}
+.progress-module.approved .progress-mark{background:var(--ok);color:var(--sf)}
+.progress-module.approved .progress-mark .ico{width:16px;height:16px;stroke-width:3}
+.progress-summary{margin:0;color:var(--mu);font-size:1rem;font-weight:500}
+.progress-modules.loading .progress-module::before{background:linear-gradient(90deg,var(--ln),var(--sf2),var(--ln));background-size:200% 100%}
+@media (prefers-reduced-motion:no-preference){.progress-modules.loading .progress-module::before{animation:shimmer 1.2s linear infinite}}
+@keyframes shimmer{to{background-position:-200% 0}}
+#certbox{margin:0 0 20px}
+#certbox:empty{display:none}
+#certbox p{margin:0 0 14px}
+.certok{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:20px 24px;border-radius:var(--r-m);background:var(--ok-bg);color:var(--ink)}
+.certok p{margin:0!important}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){.progress-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-module:nth-child(3){border-left:0}.progress-module:nth-child(n+3){border-top:1px solid var(--ln)}}
+@media (max-width:400px){.progress-modules{grid-template-columns:minmax(0,1fr)}.progress-module{border-left:0;min-height:0;flex-direction:row;align-items:center;gap:12px}.progress-module:nth-child(n+2){border-top:1px solid var(--ln)}.progress-module::before{top:0;bottom:0;right:auto;width:4px;height:auto}}
 .mh{margin-bottom:24px}
 .mh .q{font-size:1.25rem;font-weight:600;color:var(--br);margin-bottom:.4em}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -230,7 +248,7 @@ dialog::backdrop{background:rgb(4 12 34/.62);-webkit-backdrop-filter:blur(3px);b
 .amode button.on{background:var(--br);color:var(--bi);border-color:var(--br)}
 .sep{margin:14px 0 8px}
 input:disabled{opacity:.75;cursor:not-allowed}
-@media (max-width:760px){.frow{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:40px 1fr}.side{grid-column:1/-1}}
+@media (max-width:760px){.frow{grid-template-columns:1fr}.mrow{grid-template-columns:40px 1fr}.side{grid-column:1/-1}}
 /* Barra de desplazamiento con la estética del sitio */
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:var(--bg)}
@@ -294,11 +312,13 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
  </section>
  <button class="about" data-act="about" aria-haspopup="dialog"><b>¿Quiénes somos?</b><span>Conocé al equipo detrás de IDE y qué buscamos con esta página.</span><span class="go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span></button>
  <section class="end">
-  <h2>Tu progreso</h2>
-  <div id="progress-modules" class="progress-modules" aria-label="Estado de los cuatro módulos"></div>
-  <p id="progress-summary" class="progress-summary" role="status" aria-live="polite">Ingresá para consultar tu progreso.</p>
+  <div class="end-h">
+   <h2 id="progress-title">Tu progreso</h2>
+   <p id="progress-summary" class="progress-summary" role="status" aria-live="polite">Ingresá para consultar tu progreso.</p>
+  </div>
+  <div id="progress-modules" class="progress-modules"></div>
   <div id="certbox"></div>
-  <button class="btn ghost" data-go="manual">Ver mi manual</button> <button class="btn ghost" data-go="foro">Ir al foro</button>
+  <div class="row"><button class="btn ghost" data-go="manual">Ver mi manual</button> <button class="btn ghost" data-go="foro">Ir al foro</button></div>
  </section>
 </div>
 <div id="app" hidden></div>
@@ -698,12 +718,13 @@ function homeList(){
  const ready=!!USER&&progressReady;
  const aprobados=ready?M.filter(m=>ok(m)).length:0;
  // Los estados se calculan con el progreso de la cuenta activa, ya recuperado de Firebase.
+ $("#progress-modules").classList.toggle("loading",!!USER&&!progressReady);
  $("#progress-modules").innerHTML=M.map(m=>{
   const aprobado=ready&&ok(m);
   const estado=!USER?"Iniciá sesión":!progressReady?"Cargando…":aprobado?"Aprobado":"Pendiente";
   return `<a class="progress-module${aprobado?" approved":""}" href="#${m.s}" data-go="${m.s}" aria-label="${E(m.n)}. ${estado}">
    <span class="progress-module-name">${E(m.n)}</span>
-   <span class="progress-status"><span class="progress-mark" aria-hidden="true">${aprobado?"✓":"○"}</span>${estado}</span>
+   <span class="progress-status"><span class="progress-mark" aria-hidden="true">${ico(aprobado?"check":!USER?"lock":"pend")}</span>${estado}</span>
   </a>`;
  }).join("");
  $("#progress-summary").textContent=!USER
@@ -713,8 +734,9 @@ function homeList(){
  const b=$("#certbox");
  if(!b)return;
  if(!USER){b.innerHTML='<p class="hint">Ingresá con tu cuenta para consultar tu progreso y descargar el certificado.</p>';return}
- if(!progressReady){b.innerHTML='<p class="hint">Cargando tu progreso desde Firebase…</p>';return}
- b.innerHTML=allDone()?'<p><b>¡Completaste el curso!</b> Tu certificado es tu tarjeta de marca personal.</p><button class="btn" type="button" data-act="cert">Descargar mi certificado PDF</button>':'<p class="hint">Respondé correctamente las 5 preguntas de cada módulo (100%) para descargar tu certificado de marca personal en PDF.</p>';
+ // Mientras carga, el mensaje ya está en #progress-summary: no se repite acá.
+ if(!progressReady){b.innerHTML="";return}
+ b.innerHTML=allDone()?'<div class="certok"><p><b>¡Completaste el curso!</b> Tu certificado es tu tarjeta de marca personal.</p><button class="btn" type="button" data-act="cert">Descargar mi certificado PDF</button></div>':'<p class="hint">Respondé correctamente las 5 preguntas de cada módulo (100%) para descargar tu certificado de marca personal en PDF.</p>';
 }
 
 function mod(m){
