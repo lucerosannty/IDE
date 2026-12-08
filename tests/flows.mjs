@@ -83,6 +83,71 @@ test("skip link lleva el foco a main sin cambiar la ruta", async ({ open }) => {
  await ctx.close();
 });
 
+/* ---------- Curso y cuestionario ---------- */
+const RESP = { espejo: [1, 2, 0, 1, 0], estrategia: [1, 2, 0, 1, 2] };
+const answer = async (page, arr) => { for (const [i, j] of arr.entries()) await page.locator(`.opt[data-q="${i}"][data-o="${j}"]`).click() };
+
+test("curso bloqueado sin sesión: estado de bloqueo y botón que abre el ingreso", async ({ open }) => {
+ const { page, ctx } = await open({ hash: "adn" });
+ assert(await page.locator("#app .state h2").textContent() === "Ingresá para acceder al curso", "no muestra bloqueo");
+ assert(await page.locator("#app video").count() === 0, "muestra el video sin sesión");
+ await page.click("#app [data-act=auth]");
+ assert(await page.locator("#adlg").evaluate(d => d.open), "no abrió el ingreso");
+ await ctx.close();
+});
+test("Mi manual requiere sesión", async ({ open }) => {
+ const { page, ctx } = await open({ hash: "manual" });
+ assert(await page.locator("#app [data-act=auth]").count() === 1, "manual accesible sin sesión");
+ assert(await page.locator("a[href='Manual_teorico_Marca_personal.pdf']").count() === 0, "link al PDF sin sesión");
+ await ctx.close();
+});
+test("cuestionario incompleto: aviso sin calificar", async ({ open }) => {
+ const { page, ctx } = await open({ hash: "espejo", scenario: { user: USER, doc: { p: progreso(0) } } });
+ await answer(page, RESP.espejo.slice(0, 3));
+ await page.click("[data-act=grade]");
+ assert(await page.getAttribute("#res", "data-state") === "warn", "estado no es warn");
+ assert((await page.textContent("#res")).includes("Respondé las 5 preguntas"), "texto distinto");
+ await ctx.close();
+});
+test("cuestionario reprobado: estado de error, se reinician las respuestas, sigue pendiente", async ({ open }) => {
+ const { page, ctx } = await open({ hash: "espejo", scenario: { user: USER, doc: { p: progreso(0) } } });
+ await answer(page, [1, 2, 0, 1, 1]);
+ await page.click("[data-act=grade]");
+ assert(await page.getAttribute("#res", "data-state") === "no", "estado no es no");
+ assert((await page.textContent("#res")).startsWith("Acertaste 4 de 5."), "texto: " + await page.textContent("#res"));
+ assert(await page.locator("#app input:checked").count() === 0, "no reinició las respuestas");
+ assert(!(await page.locator("#chips .chip.on").count()), "quedó aprobado");
+ await ctx.close();
+});
+test("cuestionario aprobado: estado ok, chip aprobado, barra completa y guardado en Firestore", async ({ open }) => {
+ const { page, ctx } = await open({ hash: "espejo", scenario: { user: USER, doc: { p: progreso(0) } } });
+ await answer(page, RESP.espejo);
+ await page.click("[data-act=grade]");
+ assert(await page.getAttribute("#res", "data-state") === "ok", "estado no es ok");
+ assert((await page.textContent("#res")).includes("¡Aprobado!"), "sin ¡Aprobado!");
+ assert(await page.locator("#chips .chip.on").count() === 1, "chip no aprobado");
+ assert(await page.$eval("#mb", e => e.style.width) === "100%", "barra no al 100%");
+ await page.waitForTimeout(1500);
+ const set = await page.evaluate(() => window.__LOG.filter(l => l[0] === "usuarios.set").pop());
+ assert(set && set[2].p[1].z === 5, "no guardó z=5 en usuarios/" + (set && set[1]));
+ await ctx.close();
+});
+test("4 módulos aprobados: felicitaciones (no se cierra con Esc) y descarga del certificado PDF", async ({ open }) => {
+ const { page, ctx } = await open({ hash: "estrategia", scenario: { user: USER, doc: { p: progreso(3) } } });
+ await answer(page, RESP.estrategia);
+ await page.click("[data-act=grade]");
+ await page.waitForFunction(() => document.querySelector("#cdlg").open, null, { timeout: 3000 });
+ await page.keyboard.press("Escape");
+ assert(await page.locator("#cdlg").evaluate(d => d.open), "Esc cerró las felicitaciones");
+ const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), page.click("#cdlg [data-act=cert]")]);
+ assert(/^Certificado-IDE-Martina-Gattoni\.pdf$/.test(dl.suggestedFilename()), "nombre: " + dl.suggestedFilename());
+ const buf = await (await import("node:fs")).promises.readFile(await dl.path());
+ assert(buf.slice(0, 4).toString() === "%PDF", "no es PDF");
+ if (process.env.CERT_OUT) await dl.saveAs(process.env.CERT_OUT);
+ assert(!(await page.locator("#cdlg").evaluate(d => d.open)), "no se cerró tras descargar");
+ await ctx.close();
+});
+
 /* @@MAS_TESTS@@ */
 
 await run();

@@ -138,8 +138,6 @@ input[aria-invalid=true]{border-color:var(--no)}
 .jr p{color:var(--mu);margin:0;max-width:22ch}
 @media (max-width:900px){.jr{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
 @media (max-width:480px){.jr{grid-template-columns:minmax(0,1fr);border-top:0}.jr>div{border-top:1px solid var(--ln);padding-bottom:4px}.jr p{max-width:none}}
-.bar{height:8px;background:var(--so);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .3s}
 /* Indicadores de progreso por módulo (sin porcentajes) */
 /* ===== Tu progreso ===== */
 .end{padding-bottom:clamp(56px,8vw,112px)}
@@ -171,31 +169,68 @@ input[aria-invalid=true]{border-color:var(--no)}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 @media (max-width:760px){.progress-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-module:nth-child(3){border-left:0}.progress-module:nth-child(n+3){border-top:1px solid var(--ln)}}
 @media (max-width:400px){.progress-modules{grid-template-columns:minmax(0,1fr)}.progress-module{border-left:0;min-height:0;flex-direction:row;align-items:center;gap:12px}.progress-module:nth-child(n+2){border-top:1px solid var(--ln)}.progress-module::before{top:0;bottom:0;right:auto;width:4px;height:auto}}
-.mh{margin-bottom:24px}
-.mh .q{font-size:1.25rem;font-weight:600;color:var(--br);margin-bottom:.4em}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.chip{border:1px solid var(--ln);border-radius:99px;padding:3px 12px;font-size:.9rem;color:var(--mu)}
-.chip.on{border-color:var(--ok);color:var(--ok);font-weight:700}
-.video{aspect-ratio:16/9;background:#0e1030;border-radius:14px;overflow:hidden;margin-bottom:14px}
+/* ===== Página de módulo ===== */
+#app{padding:clamp(32px,6vw,80px) 0 0}
+.mh{margin-bottom:clamp(28px,4vw,44px);max-width:52rem}
+.mh h1{margin-bottom:.3em}
+.mh .q{display:flex;gap:14px;align-items:baseline;margin-bottom:.7em;color:var(--ink);font:500 clamp(1.25rem,1.1rem + .8vw,1.75rem)/1.3 var(--ff-t);letter-spacing:-.01em;text-wrap:balance}
+.mh .q::before{content:"";flex:0 0 auto;width:28px;height:9px;background:var(--cel-ink);clip-path:polygon(0 0,100% 0,82% 100%,0 100%);transform:translateY(-.2em)}
+.mh>p:not(.q):not(.lead){color:var(--mu);max-width:40em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid var(--ln);border-radius:99px;color:var(--mu);font-size:.9375rem;font-weight:500}
+.chip .ico{width:1.1em;height:1.1em}
+.chip.on{border-color:transparent;background:var(--ok-bg);color:var(--ok);font-weight:600}
+.bar{height:6px;max-width:420px;background:var(--sf2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .5s var(--ease)}
+.video{aspect-ratio:16/9;background:var(--navy);border-radius:var(--r-l);overflow:hidden;margin-bottom:14px;box-shadow:var(--sh)}
 .video iframe,.video video{display:block;width:100%;height:100%;border:0}
 .video video{object-fit:contain;background:#000}
-.video-help{font-size:.9rem;color:var(--mu);margin:-4px 0 22px}
+.video-help{font-size:.9375rem;color:var(--mu);margin:0 0 8px}
 .video-help a{color:var(--br);font-weight:600}
-.ph{height:100%;display:grid;place-content:center;justify-items:center;gap:8px;color:#fff;text-align:center;padding:16px}
-.ph small{opacity:.7}
-.play{width:64px;height:64px;border-radius:50%;background:var(--ac);color:#141a33;display:grid;place-items:center;font-size:1.4rem}
-.cap{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:24px;margin-top:20px}
-.cap.ent{border-top:8px solid var(--ac)}
-.ct{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-.tm{color:var(--mu);font-size:.9rem}
+.ph{height:100%;display:grid;place-content:center;justify-items:center;gap:10px;color:#fff;text-align:center;padding:16px}
+.ph small{color:var(--on-navy-2)}
+.play{width:64px;height:64px;border-radius:50%;background:var(--cel);color:var(--navy);display:grid;place-items:center}
+.play .ico{width:26px;height:26px}
+/* Contenedores de sección */
+.cap{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r-l);padding:clamp(22px,4vw,44px);margin-top:24px}
+.cap>h2{font-size:clamp(1.375rem,1.2rem + .8vw,1.875rem)}
+.cap.ent::before{content:"";position:absolute;top:-1px;left:clamp(22px,4vw,44px);width:56px;height:4px;background:var(--cel-ink);transform:skewX(-24deg)}
+/* Cuestionario */
+.quiz .hint{margin-bottom:28px;max-width:40em}
+fieldset{border:0;border-top:1px solid var(--ln);padding:24px 0 0;margin:0 0 24px;min-width:0}
+legend{float:left;width:100%;margin:0 0 14px;padding:0;font:600 clamp(1.0625rem,1rem + .3vw,1.1875rem)/1.4 var(--ff-d);letter-spacing:-.01em}
+legend+*{clear:left}
+.opt{display:flex;align-items:center;gap:14px;min-height:52px;padding:12px 16px;margin:8px 0;border:1.5px solid var(--ln);border-radius:var(--r-m);cursor:pointer;line-height:1.4;transition:border-color .15s,background-color .15s}
+.opt:hover{border-color:var(--ln-s)}
+.opt input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin:0;border:2px solid var(--ln-s);border-radius:50%;background:var(--sf);cursor:pointer;transition:border-width .15s,border-color .15s}
+.opt input:checked{border:7px solid var(--br)}
+.opt input:focus-visible{outline:3px solid var(--br);outline-offset:3px}
+.opt:has(input:checked){border-color:var(--br);background:color-mix(in srgb,var(--br) 6%,var(--sf))}
+.res{display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:16px 18px;border-radius:var(--r-m);background:var(--sf2);color:var(--ink);font-weight:500;line-height:1.5}
+.res:empty{display:none}
+.res .ico{margin-top:1px}
+.res[data-state=ok]{background:var(--ok-bg)}
+.res[data-state=ok] .ico{color:var(--ok)}
+.res[data-state=no]{background:var(--no-bg)}
+.res[data-state=no] .ico{color:var(--no)}
+.res[data-state=ok] .ico{stroke-width:2.6}
+.quiz .btn[data-act=grade]{margin-top:4px}
+.pre{white-space:pre-wrap}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:40px 0 clamp(56px,8vw,96px);flex-wrap:wrap}
+.pn .ico{width:1.1em;height:1.1em}
+.pn .prev .ico{transform:rotate(180deg)}
+/* Estados vacío, cargando, error y bloqueo */
+.state{display:grid;justify-items:start;gap:4px}
+.state-ico{display:grid;place-items:center;width:52px;height:52px;margin-bottom:12px;border-radius:50%;background:var(--sf2);color:var(--br)}
+.state-ico .ico{width:24px;height:24px}
+.state p{color:var(--mu);max-width:40em}
+.state.err .state-ico{background:var(--no-bg);color:var(--no)}
+.sk{display:grid;gap:12px}
+.sk i{display:block;height:14px;border-radius:99px;background:var(--sf2)}
+.sk i:nth-child(2){width:80%}.sk i:nth-child(3){width:55%}
+@media (prefers-reduced-motion:no-preference){.sk i{background:linear-gradient(90deg,var(--sf2),var(--ln),var(--sf2));background-size:200% 100%;animation:shimmer 1.4s linear infinite}}
 .fld{display:block;font-weight:600;margin-bottom:16px}
 textarea{display:block;margin-top:8px;resize:vertical;min-height:120px}
-fieldset{border:0;padding:0;margin:0 0 20px}
-legend{font-weight:700;margin-bottom:8px;padding:0}
-.opt{display:block;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
-.res{margin-top:14px;font-weight:700}
-.pre{white-space:pre-wrap}
-.pn{display:flex;justify-content:space-between;gap:12px;margin:28px 0 48px;flex-wrap:wrap}
 footer{border-top:1px solid var(--ln);padding:24px 0 32px;color:var(--mu);font-size:.9rem}
 .soc{display:flex;gap:2px;margin-bottom:12px}
 .soc{display:flex;gap:2px;margin-bottom:12px}
@@ -684,7 +719,7 @@ const need=m=>m.z.length;
 const ok=m=>st(m.id).z>=need(m);
 const pct=m=>ok(m)?100:0;
 const allDone=()=>M.every(ok);
-const chips=m=>{const z=st(m.id).z;return `<span class="chip${ok(m)?" on":""}">${ok(m)?"✓ Cuestionario aprobado":"Cuestionario pendiente"}</span>`+(z?`<span class="chip">Mejor resultado: ${z} de ${m.z.length}</span>`:"")};
+const chips=m=>{const z=st(m.id).z;return `<span class="chip${ok(m)?" on":""}">${ok(m)?ico("check")+"Cuestionario aprobado":ico("pend")+"Cuestionario pendiente"}</span>`+(z?`<span class="chip">Mejor resultado: ${z} de ${m.z.length}</span>`:"")};
 const NAV=[["inicio","Inicio"],...M.map(m=>[m.s,m.n]),["foro","Foro"],["faq","Preguntas frecuentes"],["manual","Mi manual"]];
 $("#nav").innerHTML=
  `<ul class="nav-list" id="nav-list">
@@ -745,13 +780,17 @@ function mod(m){
  const video=m.video?`<video controls playsinline preload="metadata" aria-label="${E(m.vt)}">
    <source src="${E(m.video)}" type="video/mp4">
    Tu navegador no permite reproducir este video.
-  </video>`:m.url?`<iframe src="${E(m.url)}" title="${E(m.vt)}" allowfullscreen></iframe>`:`<div class="ph"><span class="play">▶</span><b>${E(m.vt)}</b><small>Video pendiente de agregar.</small></div>`;
+  </video>`:m.url?`<iframe src="${E(m.url)}" title="${E(m.vt)}" allowfullscreen></iframe>`:`<div class="ph"><span class="play">${ico("play")}</span><b>${E(m.vt)}</b><small>Video pendiente de agregar.</small></div>`;
  return `<section class="mh"><h1>${E(m.n)}</h1><p class="q">${m.q}</p><p>${m.o}</p><div class="chips" id="chips">${chips(m)}</div><div class="bar"><i id="mb" style="width:${pct(m)}%"></i></div></section>
  <div class="video">${video}</div>
  ${m.video?`<p class="video-help">¿No se reproduce? <a href="${E(m.video)}" target="_blank" rel="noopener">Abrí el video MP4</a>.</p>`:""}
- <section class="cap ent"><h2>Cuestionario</h2><p class="hint">Respondé las ${m.z.length} preguntas. Para aprobar necesitás el 100% (${need(m)} respuestas correctas). Podés intentarlo las veces que quieras.</p>${m.z.map((z,i)=>`<fieldset><legend>${i+1}. ${z.q}</legend>${z.o.map((o,j)=>`<label class="opt" data-q="${i}" data-o="${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}</fieldset>`).join("")}<button class="btn" data-act="grade">Confirmar Respuestas</button><div id="res" class="res" role="status"></div></section>
- <div class="pn">${pv?`<button class="btn ghost" data-go="${pv.s}">Anterior: ${pv.n}</button>`:"<span></span>"}${nx?`<button class="btn" data-go="${nx.s}">Siguiente: ${nx.n}</button>`:`<button class="btn" data-go="inicio">Ver mi progreso</button>`}</div>`;
+ <section class="cap ent quiz" aria-labelledby="quiz-t"><h2 id="quiz-t">Cuestionario</h2><p class="hint">Respondé las ${m.z.length} preguntas. Para aprobar necesitás el 100% (${need(m)} respuestas correctas). Podés intentarlo las veces que quieras.</p>${m.z.map((z,i)=>`<fieldset><legend>${i+1}. ${z.q}</legend>${z.o.map((o,j)=>`<label class="opt" data-q="${i}" data-o="${j}"><input type="radio" name="q${i}" value="${j}"><span>${o}</span></label>`).join("")}</fieldset>`).join("")}<button class="btn" data-act="grade">Confirmar respuestas</button><div id="res" class="res" role="status"></div></section>
+ <div class="pn">${pv?`<button class="btn ghost prev" data-go="${pv.s}">${ico("arrow")}Anterior: ${pv.n}</button>`:"<span></span>"}${nx?`<button class="btn" data-go="${nx.s}">Siguiente: ${nx.n}${ico("arrow")}</button>`:`<button class="btn" data-go="inicio">Ver mi progreso</button>`}</div>`;
 }
+// Resultado del cuestionario: mismo texto, con estado visual (ok / no / warn) e ícono.
+function setRes(r,state,text){r.dataset.state=state;r.innerHTML=ico(state==="ok"?"check":"alert")+"<span>"+E(text)+"</span>"}
+// Estado de carga con esqueleto (el texto se anuncia por role=status).
+const loadingState=t=>'<section class="cap state" aria-busy="true"><p class="msg" role="status">'+t+'</p><div class="sk" aria-hidden="true"><i></i><i></i><i></i></div></section>';
 function upd(m){const c=$("#chips");if(c){c.innerHTML=chips(m);$("#mb").style.width=pct(m)+"%"}}
 
 function manual(){
@@ -767,7 +806,7 @@ function view(r){
  if(r==="inicio")homeList();
  else{const lk=!!((m||r==="manual")&&!USER);
   const loading=!!((m||r==="manual")&&USER&&!progressReady);
-  $("#app").innerHTML=lk?lock():loading?'<section class="cap"><p class="msg">Cargando tu progreso…</p></section>':r==="manual"?manual():r==="foro"?foro():r==="faq"?faq():mod(m);if(r==="foro")rf();
+  $("#app").innerHTML=lk?lock():loading?loadingState("Cargando tu progreso…"):r==="manual"?manual():r==="foro"?foro():r==="faq"?faq():mod(m);if(r==="foro")rf();
   if(m&&!lk&&!loading)document.querySelectorAll("#app textarea").forEach(t=>t.value=st(m.id).f[t.dataset.k]||"")}
  window.scrollTo(0,0);
 }
@@ -784,7 +823,7 @@ function grade(m){
  });
  const r=$("#res");
  if(miss){
-  r.textContent=`Respondé las ${m.z.length} preguntas para ver tu resultado.`;
+  setRes(r,"warn",`Respondé las ${m.z.length} preguntas para ver tu resultado.`);
   return;
  }
  // No revelar cuáles respuestas fueron correctas o incorrectas.
@@ -794,11 +833,11 @@ function grade(m){
  s.z=Math.max(s.z,acc);
  put();upd(m);
  if(aprobadoAhora){
-  r.textContent=`Acertaste ${acc} de ${m.z.length}. ¡Aprobado! Este módulo ya cuenta como completado.`;
+  setRes(r,"ok",`Acertaste ${acc} de ${m.z.length}. ¡Aprobado! Este módulo ya cuenta como completado.`);
  }else if(yaAprobado){
-  r.textContent=`Acertaste ${acc} de ${m.z.length}. Este módulo ya estaba aprobado. Podés volver a practicar cuando quieras.`;
+  setRes(r,"ok",`Acertaste ${acc} de ${m.z.length}. Este módulo ya estaba aprobado. Podés volver a practicar cuando quieras.`);
  }else{
-  r.textContent=`Acertaste ${acc} de ${m.z.length}. Para completar este módulo necesitás responder correctamente las ${need(m)} preguntas. Repasá el contenido y volvé a intentarlo.`;
+  setRes(r,"no",`Acertaste ${acc} de ${m.z.length}. Para completar este módulo necesitás responder correctamente las ${need(m)} preguntas. Repasá el contenido y volvé a intentarlo.`);
  }
  // Si no obtuvo todas las respuestas correctas, debe rehacer el cuestionario.
  if(!aprobadoAhora){
@@ -836,8 +875,8 @@ const gate=()=>USER?"":'<p class="msg">Ingresá para guardar tus respuestas en t
 const dn=()=>{if(!USER)return"";const p=P._perfil||{};return [p.n,p.a].filter(Boolean).join(" ")||USER.displayName||(USER.email||"").split("@")[0]||"Anónimo"};
 const who=()=>dn().slice(0,30);
 function lock(){
- if(!AR)return '<section class="cap"><p class="msg">Cargando tu sesión…</p></section>';
- return '<section class="cap ent"><h2>Ingresá para acceder al curso</h2><p>El curso es solo para personas registradas. Con tu cuenta podés ver los módulos, responder los cuestionarios y retomar tu progreso desde cualquier dispositivo.</p><button class="btn" data-act="auth">Ingresar o crear cuenta</button></section>';
+ if(!AR)return loadingState("Cargando tu sesión…");
+ return '<section class="cap ent state"><span class="state-ico" aria-hidden="true">'+ico("lock")+'</span><h2>Ingresá para acceder al curso</h2><p>El curso es solo para personas registradas. Con tu cuenta podés ver los módulos, responder los cuestionarios y retomar tu progreso desde cualquier dispositivo.</p><button class="btn" data-act="auth">Ingresar o crear cuenta</button></section>';
 }
 function uiAuth(){
   const b=$("#authbtn");
