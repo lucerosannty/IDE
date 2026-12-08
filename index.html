@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IDE — Identidad, Desarrollo y Estrategia</title>
+<meta name="description" content="IDE (Identidad, Desarrollo y Estrategia) te acompaña en cuatro módulos para que analices tu presencia digital, descubras tu diferencial y conviertas lo que sabés en una marca personal con estrategia propia.">
+<meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07142F" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="IDE">
+<meta property="og:title" content="IDE — Identidad, Desarrollo y Estrategia">
+<meta property="og:description" content="Tu identidad ya comunica. Decidí qué dice.">
+<meta property="og:url" content="https://ide-by2.pages.dev/">
+<meta property="og:image" content="https://ide-by2.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tarjeta de marca personal de IDE sobre fondo azul marino">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo.png" type="image/png" sizes="2000x2000">
 <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
@@ -260,10 +276,15 @@ dialog.brand .dh .x:focus-visible,dialog.brand .dh :focus-visible{outline-color:
 #ndlg .pre{color:var(--ink)}
 @media (max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 textarea{display:block;margin-top:8px;resize:vertical;min-height:120px}
-footer{border-top:1px solid var(--ln);padding:24px 0 32px;color:var(--mu);font-size:.9rem}
-.soc{display:flex;gap:2px;margin-bottom:12px}
-.soc{display:flex;gap:2px;margin-bottom:12px}
-.soc img{display:block;width:60px;height:60px;object-fit:contain}
+/* ===== Pie ===== */
+.ftr{border-top:1px solid var(--ln);padding:clamp(28px,4vw,44px) 0 calc(clamp(28px,4vw,44px) + env(safe-area-inset-bottom,0px));color:var(--mu);font-size:.9375rem}
+.ftr-in{display:flex;align-items:center;gap:16px 32px;flex-wrap:wrap}
+.ftr .logo svg{height:24px}
+.ftr-t{margin:0;flex:1 1 280px}
+.soc{display:flex;gap:4px}
+.soc a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;transition:background-color .15s}
+.soc a:hover{background:var(--sf2)}
+.soc img{display:block;width:32px;height:32px;object-fit:contain}
 /* ===== Foro ===== */
 .forum{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
 .forum>*{margin-top:0}
@@ -408,17 +429,18 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
 <div id="app" hidden></div>
 </main>
 
-<footer><div class="wrap">
+<footer class="ftr"><div class="wrap ftr-in">
+ <a class="logo" href="#inicio" data-go="inicio" aria-label="IDE, ir al inicio"><svg class="mark" viewBox="0 0 1653 875" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></a>
+ <p class="ftr-t">IDE: Identidad, Desarrollo y Estrategia. Tu progreso se guarda en este navegador.</p>
  <!-- Reemplazá estos enlaces por los perfiles de IDE -->
  <div class="soc">
   <a href="https://www.instagram.com/ide.marcapersonal?obrf=ZnMwMjZqMDdoNGQz" target="_blank" rel="noopener">
-    <img src="instagram.png" alt="Instagram" width="26" height="26">
+    <img src="instagram.png" alt="Instagram" width="32" height="32" loading="lazy" decoding="async">
   </a>
   <a href="https://www.tiktok.com/@ide.marcapersonal?_r=1&amp;_t=ZS-9B7AVKAtMpx" target="_blank" rel="noopener">
-    <img src="tiktok.png" alt="TikTok" width="26" height="26">
+    <img src="tiktok.png" alt="TikTok" width="32" height="32" loading="lazy" decoding="async">
   </a>
-</div>
- <div>IDE: Identidad, Desarrollo y Estrategia. Tu progreso se guarda en este navegador.</div>
+ </div>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dt"><div class="dc">
  <div class="dh"><h2 id="dt">¿Quiénes somos?</h2><button class="x" type="button" data-act="shut" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -499,7 +521,7 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script>
 // Videos MP4 locales: colocá Claseespejo.mp4, Claseadn.mp4, Claseecosistema.mp4 y Claseestrategia.mp4 junto a index.html.
 // Los nombres deben coincidir exactamente con los archivos del repositorio (GitHub Pages distingue mayúsculas/minúsculas).
