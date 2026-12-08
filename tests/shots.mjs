@@ -32,6 +32,7 @@ for (const s of SCENES) {
   const errors = [];
   const { ctx, page } = await open(browser, srv.url, { hash: s.hash, width: w, height: w < 600 ? 812 : 900, theme: t, scenario: s.scenario, errors });
   if (s.act) { await s.act(page); await page.waitForTimeout(250) }
+  await page.evaluate(async () => { document.querySelectorAll("img[loading=lazy]").forEach(i => i.loading = "eager"); await Promise.all([...document.images].map(i => i.decode().catch(() => {}))) });
   await page.screenshot({ path: path.join(out, `${s.id}-${w}-${t === "light" ? "claro" : "oscuro"}.jpg`), fullPage: !s.viewport, type: "jpeg", quality: 72 });
   const sw = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (sw > 0) errors.push(`scroll horizontal de ${sw}px`);
