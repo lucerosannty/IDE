@@ -14,6 +14,7 @@ const STUB = fs.readFileSync(path.join(ROOT, "tests/firebase-stub.js"), "utf8");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".pdf": "application/pdf", ".mp4": "video/mp4", ".json": "application/json", ".webmanifest": "application/manifest+json" };
 
 export function serve(root = ROOT, port = 5178){
+ root = path.resolve(root);
  const srv = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (p.endsWith("/")) p += "index.html";

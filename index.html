@@ -118,7 +118,7 @@ main:focus{outline:none}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 /* ===== Tarjeta de identidad (pieza protagonista) ===== */
 .pv{display:grid;gap:22px;perspective:1600px}
-.idcard{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.6;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,5cqi,24px);padding:clamp(20px,7.5cqi,40px);color:var(--on-navy);background:var(--navy);border-radius:var(--r-l);box-shadow:0 0 0 1px rgb(142 195 222/.16),0 2px 4px rgb(10 33 91/.18),0 40px 70px -36px rgb(10 33 91/.6);transform:rotateY(10deg) rotateX(5deg) rotateZ(-1.2deg);transition:transform .7s var(--ease)}
+.idcard{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.6;min-width:0;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,5cqi,24px);padding:clamp(20px,7.5cqi,40px);color:var(--on-navy);background:var(--navy);border-radius:var(--r-l);box-shadow:0 0 0 1px rgb(142 195 222/.16),0 2px 4px rgb(10 33 91/.18),0 40px 70px -36px rgb(10 33 91/.6);transform:rotateY(10deg) rotateX(5deg) rotateZ(-1.2deg);transition:transform .7s var(--ease)}
 .idcard::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(130% 110% at 100% 0%,var(--navy-2),transparent 62%)}
 .idcard::after{content:"";position:absolute;inset:clamp(8px,2.6cqi,14px);border:1px solid rgb(255 255 255/.13);border-radius:calc(var(--r-l) - 10px);pointer-events:none}
 .pv:hover .idcard{transform:rotateY(4deg) rotateX(2deg)}
@@ -150,7 +150,7 @@ input[aria-invalid=true]{border-color:var(--no)}
 .jr>div{counter-increment:paso;position:relative;padding-top:28px}
 .jr>div::before{content:counter(paso);display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--cel-ink);font:600 .9375rem/1 var(--ff-d)}
 .jr>div::after{content:"";position:absolute;top:-2px;left:0;width:44px;height:3px;background:var(--cel-ink);transform:skewX(-24deg);transform-origin:0 0}
-.jr h3{color:var(--ink);font-size:clamp(1.1875rem,1.05rem + .5vw,1.4375rem)}
+.jr h2{color:var(--ink);font-size:clamp(1.1875rem,1.05rem + .5vw,1.4375rem);letter-spacing:-.01em;margin-bottom:.3em}
 .jr p{color:var(--mu);margin:0;max-width:22ch}
 @media (max-width:900px){.jr{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
 @media (max-width:480px){.jr{grid-template-columns:minmax(0,1fr);border-top:0}.jr>div{border-top:1px solid var(--ln);padding-bottom:4px}.jr p{max-width:none}}
@@ -210,7 +210,7 @@ input[aria-invalid=true]{border-color:var(--no)}
 .play .ico{width:26px;height:26px}
 /* Contenedores de sección */
 .cap{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r-l);padding:clamp(22px,4vw,44px);margin-top:24px}
-.cap>h2{font-size:clamp(1.375rem,1.2rem + .8vw,1.875rem)}
+.cap>h2,.cap>.h2{font-size:clamp(1.375rem,1.2rem + .8vw,1.875rem)}
 .cap.ent::before{content:"";position:absolute;top:-1px;left:clamp(22px,4vw,44px);width:56px;height:4px;background:var(--cel-ink);transform:skewX(-24deg)}
 /* Cuestionario */
 .quiz .hint{margin-bottom:28px;max-width:40em}
@@ -410,10 +410,10 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
   </div>
  </section>
  <section class="jr">
-  <div><h3>Mirarte</h3><p>Descubrí qué dice hoy tu perfil de vos.</p></div>
-  <div><h3>Definirte</h3><p>Encontrá tu diferencial y tu narrativa.</p></div>
-  <div><h3>Comunicarte</h3><p>Adaptá tu mensaje a cada red.</p></div>
-  <div><h3>Planificarte</h3><p>Pasá de las ideas a un plan de 15 días.</p></div>
+  <div><h2>Mirarte</h2><p>Descubrí qué dice hoy tu perfil de vos.</p></div>
+  <div><h2>Definirte</h2><p>Encontrá tu diferencial y tu narrativa.</p></div>
+  <div><h2>Comunicarte</h2><p>Adaptá tu mensaje a cada red.</p></div>
+  <div><h2>Planificarte</h2><p>Pasá de las ideas a un plan de 15 días.</p></div>
  </section>
  <button class="about" data-act="about" aria-haspopup="dialog"><b>¿Quiénes somos?</b><span>Conocé al equipo detrás de IDE y qué buscamos con esta página.</span><span class="go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span></button>
  <section class="end">
@@ -931,7 +931,7 @@ const dn=()=>{if(!USER)return"";const p=P._perfil||{};return [p.n,p.a].filter(Bo
 const who=()=>dn().slice(0,30);
 function lock(){
  if(!AR)return loadingState("Cargando tu sesión…");
- return '<section class="cap ent state"><span class="state-ico" aria-hidden="true">'+ico("lock")+'</span><h2>Ingresá para acceder al curso</h2><p>El curso es solo para personas registradas. Con tu cuenta podés ver los módulos, responder los cuestionarios y retomar tu progreso desde cualquier dispositivo.</p><button class="btn" data-act="auth">Ingresar o crear cuenta</button></section>';
+ return '<section class="cap ent state"><span class="state-ico" aria-hidden="true">'+ico("lock")+'</span><h1 class="h2">Ingresá para acceder al curso</h1><p>El curso es solo para personas registradas. Con tu cuenta podés ver los módulos, responder los cuestionarios y retomar tu progreso desde cualquier dispositivo.</p><button class="btn" data-act="auth">Ingresar o crear cuenta</button></section>';
 }
 function uiAuth(){
   const b=$("#authbtn");

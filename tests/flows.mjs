@@ -89,7 +89,7 @@ const answer = async (page, arr) => { for (const [i, j] of arr.entries()) await 
 
 test("curso bloqueado sin sesión: estado de bloqueo y botón que abre el ingreso", async ({ open }) => {
  const { page, ctx } = await open({ hash: "adn" });
- assert(await page.locator("#app .state h2").textContent() === "Ingresá para acceder al curso", "no muestra bloqueo");
+ assert(await page.locator("#app .state h1").textContent() === "Ingresá para acceder al curso", "no muestra bloqueo");
  assert(await page.locator("#app video").count() === 0, "muestra el video sin sesión");
  await page.click("#app [data-act=auth]");
  assert(await page.locator("#adlg").evaluate(d => d.open), "no abrió el ingreso");
