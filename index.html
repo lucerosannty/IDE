@@ -170,7 +170,8 @@ input[aria-invalid=true]{border-color:var(--no)}
 @media (max-width:760px){.progress-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-module:nth-child(3){border-left:0}.progress-module:nth-child(n+3){border-top:1px solid var(--ln)}}
 @media (max-width:400px){.progress-modules{grid-template-columns:minmax(0,1fr)}.progress-module{border-left:0;min-height:0;flex-direction:row;align-items:center;gap:12px}.progress-module:nth-child(n+2){border-top:1px solid var(--ln)}.progress-module::before{top:0;bottom:0;right:auto;width:4px;height:auto}}
 /* ===== Página de módulo ===== */
-#app{padding:clamp(32px,6vw,80px) 0 0}
+#app{padding:clamp(32px,6vw,80px) 0 clamp(56px,8vw,112px)}
+#app .pn{margin-bottom:0}
 .mh{margin-bottom:clamp(28px,4vw,44px);max-width:52rem}
 .mh h1{margin-bottom:.3em}
 .mh .q{display:flex;gap:14px;align-items:baseline;margin-bottom:.7em;color:var(--ink);font:500 clamp(1.25rem,1.1rem + .8vw,1.75rem)/1.3 var(--ff-t);letter-spacing:-.01em;text-wrap:balance}
@@ -235,10 +236,26 @@ footer{border-top:1px solid var(--ln);padding:24px 0 32px;color:var(--mu);font-s
 .soc{display:flex;gap:2px;margin-bottom:12px}
 .soc{display:flex;gap:2px;margin-bottom:12px}
 .soc img{display:block;width:60px;height:60px;object-fit:contain}
-.fp{border-top:1px solid var(--ln);padding:14px 0}
-.fm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mu);font-size:.9rem;margin-bottom:4px}
-.fm b{color:var(--ink)}
-.tg{border:1px solid var(--ln);border-radius:99px;padding:1px 10px;font-size:.8rem}
+/* ===== Foro ===== */
+.forum{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.forum>*{margin-top:0}
+.fwrite{position:sticky;top:calc(var(--hdr-h) + 24px)}
+.fread h2{margin-bottom:8px}
+.count{margin:-8px 0 16px;color:var(--mu);font-size:.875rem;text-align:right;font-variant-numeric:tabular-nums}
+.count.near{color:var(--no);font-weight:600}
+.frow-act{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.msg.err{display:flex;gap:8px;padding:12px 14px;border-radius:var(--r-s);background:var(--no-bg);color:var(--ink)}
+.msg:empty{display:none}
+.fp{display:flex;gap:14px;padding:20px 0;border-top:1px solid var(--ln)}
+.fp:first-child{border-top:0}
+.av{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sf2);color:var(--br);font:600 .875rem/1 var(--ff-d)}
+.fb{min-width:0;flex:1}
+.fm{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;color:var(--mu);font-size:.875rem;margin-bottom:4px}
+.fm b{color:var(--ink);font-size:1rem;font-weight:600}
+.fp .pre{margin:0;overflow-wrap:anywhere}
+#fl .state{padding:12px 0}
+#fl .sk{padding:16px 0}
+@media (max-width:860px){.forum{grid-template-columns:minmax(0,1fr)}.fwrite{position:static}}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .lnkb{background:none;border:0;color:var(--no);cursor:pointer;font:inherit;font-size:.9rem;padding:0}
 /* ===== ¿Quiénes somos? ===== */
@@ -1250,29 +1267,37 @@ const FB={
   messagingSenderId:"1034732296107",
   appId:"1:1034732296107:web:984499482a5669a641a4ee"
 };
-let fs=null,FD=[],FE="",FC="";
+let fs=null,FD=[],FE="",FC="",FL=false; // FL: ya llegó el primer resultado del foro
 function initForum(){
  try{
   if(FB.projectId.startsWith("TU_")){FE="cfg";AR=true;rf();return}
   firebase.initializeApp(FB);fs=firebase.firestore();
   fs.settings({experimentalAutoDetectLongPolling:true});
   initAuth();
-  fs.collection("foro").orderBy("t","desc").limit(200).onSnapshot(s=>{FD=s.docs.map(d=>d.data());rf()},e=>{FE="err";FC=(e&&e.code)||"";console.error(e);rf()});
+  fs.collection("foro").orderBy("t","desc").limit(200).onSnapshot(s=>{FD=s.docs.map(d=>d.data());FL=true;rf()},e=>{FE="err";FC=(e&&e.code)||"";console.error(e);rf()});
  }catch(e){FE="err";FC=(e&&e.code)||"";AR=true;console.error(e);rf()}
 }
 function foro(){
- const form=USER?`<section class="cap"><h2>Dejá tu opinión</h2><p class="hint">Publicás como <b>${E(who())}</b>.</p><p id="fmsg" class="msg"></p>
- <label class="fld">Tu opinión<textarea id="fx" rows="4" maxlength="600" placeholder="Escribí tu opinión (hasta 600 caracteres)"></textarea></label>
- <button class="btn" data-act="post">Publicar</button> <span id="fs" class="msg"></span></section>`
- :`<section class="cap ent"><h2>Ingresá para participar</h2><p>Cualquier persona puede leer el foro, pero para escribir hace falta una cuenta.</p><p id="fmsg" class="msg"></p><button class="btn" data-act="auth">Ingresar o crear cuenta</button></section>`;
- return `<section class="mh"><h1>Foro de la comunidad</h1><p class="lead">Compartí tu opinión, una duda o lo que aprendiste en el curso. Todos pueden leer; para escribir hace falta ingresar.</p></section>`+(AR?form:'<p id="fmsg" class="msg"></p>')+`<section class="cap"><h2>Opiniones</h2><div id="fl"></div></section>`;
+ const form=USER?`<section class="cap ent fwrite"><h2>Dejá tu opinión</h2><p class="hint">Publicás como <b>${E(who())}</b>.</p><p id="fmsg" class="msg" role="alert"></p>
+ <label class="fld">Tu opinión<textarea id="fx" rows="5" maxlength="600" placeholder="Escribí tu opinión (hasta 600 caracteres)" aria-describedby="fxc"></textarea></label>
+ <p class="count" id="fxc" aria-hidden="true">0/600</p>
+ <div class="frow-act"><button class="btn" data-act="post">Publicar</button> <span id="fs" class="msg" role="status"></span></div></section>`
+ :`<section class="cap ent fwrite"><h2>Ingresá para participar</h2><p>Cualquier persona puede leer el foro, pero para escribir hace falta una cuenta.</p><p id="fmsg" class="msg" role="alert"></p><button class="btn" data-act="auth">Ingresar o crear cuenta</button></section>`;
+ return `<section class="mh"><h1>Foro de la comunidad</h1><p class="lead">Compartí tu opinión, una duda o lo que aprendiste en el curso. Todos pueden leer; para escribir hace falta ingresar.</p></section>`+'<div class="forum">'+(AR?form:'<div class="fwrite">'+loadingState("Cargando tu sesión…")+'<p id="fmsg" class="msg" role="alert"></p></div>')+`<section class="cap fread" aria-labelledby="fl-t"><h2 id="fl-t">Opiniones</h2><div id="fl" aria-live="polite"></div></section></div>`;
 }
 function rf(){
  const l=$("#fl");if(!l)return;
- const fm=$("#fmsg");if(fm)fm.textContent=FE==="cfg"?"Falta conectar el foro: pegá tu configuración de Firebase en la constante FB del código.":FE?"No se pudo cargar el foro"+(FC?" ("+FC+")":"")+". Recargá la página.":"";
+ const em=FE==="cfg"?"Falta conectar el foro: pegá tu configuración de Firebase en la constante FB del código.":FE?"No se pudo cargar el foro"+(FC?" ("+FC+")":"")+". Recargá la página.":"";
+ const fm=$("#fmsg");if(fm){fm.classList.toggle("err",!!FE);fm.textContent=FE&&!FD.length?"":em}
  const L=FD;
- l.innerHTML=L.length?L.map(p=>`<article class="fp"><div class="fm"><b>${E(p.n)}</b><span>${(p.t&&p.t.toDate?p.t.toDate():new Date()).toLocaleDateString("es-AR",{day:"numeric",month:"short",year:"numeric"})}</span></div><p class="pre">${E(p.x)}</p></article>`).join(""):`<p class="msg">Todavía no hay opiniones. ¡Sé la primera persona en escribir!</p>`;
+ if(!L.length&&!FL&&!FE){l.innerHTML='<div class="sk" aria-hidden="true"><i></i><i></i><i></i></div>';return}
+ if(!L.length&&FE){l.innerHTML='<div class="state err"><span class="state-ico" aria-hidden="true">'+ico("alert")+'</span><p class="msg" role="alert">'+E(em)+'</p></div>';return}
+ l.innerHTML=L.length?L.map(p=>`<article class="fp"><span class="av" aria-hidden="true">${E(ini(p.n))}</span><div class="fb"><div class="fm"><b>${E(p.n)}</b><span>${(p.t&&p.t.toDate?p.t.toDate():new Date()).toLocaleDateString("es-AR",{day:"numeric",month:"short",year:"numeric"})}</span></div><p class="pre">${E(p.x)}</p></div></article>`).join(""):`<div class="state"><span class="state-ico" aria-hidden="true">${ico("chat")}</span><p class="msg">Todavía no hay opiniones. ¡Sé la primera persona en escribir!</p></div>`;
 }
+const ini=n=>String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?";
+// Contador visual de caracteres del foro (el límite real es maxlength=600).
+function fxCount(){const t=$("#fx"),c=$("#fxc");if(t&&c){c.textContent=t.value.length+"/600";c.classList.toggle("near",t.value.length>540)}}
+document.addEventListener("input",e=>{if(e.target.id==="fx")fxCount()});
 async function post(){
  const s=$("#fs"),x=$("#fx").value.trim();
  if(!USER){s.textContent="Ingresá para publicar.";return}
@@ -1282,7 +1307,7 @@ async function post(){
  const espera=new Promise((_,no)=>setTimeout(()=>no({code:"timeout"}),10000));
  try{
   await Promise.race([fs.collection("foro").add({n:who(),c:"General",x:x.slice(0,600),t:firebase.firestore.FieldValue.serverTimestamp(),u:USER.uid}),espera]);
-  $("#fx").value="";s.textContent="¡Publicado!";
+  $("#fx").value="";fxCount();s.textContent="¡Publicado!";
  }catch(e){
   console.error(e);
   s.textContent=e.code==="permission-denied"?"Firebase rechazó la publicación. Revisá que las reglas estén publicadas y que hayas ingresado.":e.code==="timeout"?"Firebase no responde. Puede estar bloqueado por un bloqueador de anuncios o por la conexión.":"No se pudo publicar ("+(e.code||"error")+").";

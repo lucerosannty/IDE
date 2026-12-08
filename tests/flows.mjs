@@ -148,6 +148,42 @@ test("4 módulos aprobados: felicitaciones (no se cierra con Esc) y descarga del
  await ctx.close();
 });
 
+/* ---------- Foro ---------- */
+const POSTS = [{ n: "Lucas Paganti", x: "Primer mensaje <b>sin HTML</b>", t: "2026-11-20" }];
+test("foro: se lee sin sesión, sin formulario de escritura y con texto escapado", async ({ open }) => {
+ const { page, ctx } = await open({ hash: "foro", scenario: { foro: POSTS } });
+ await page.waitForSelector("#fl .fp");
+ assert(await page.locator("#fx").count() === 0, "formulario visible sin sesión");
+ assert(await page.locator(".fwrite [data-act=auth]").count() === 1, "falta botón para ingresar");
+ assert((await page.textContent("#fl .fp .pre")).includes("<b>sin HTML</b>"), "no escapó el HTML");
+ const av = await page.textContent("#fl .av"); assert(av === "LP", "iniciales del avatar: " + JSON.stringify(av));
+ await ctx.close();
+});
+test("foro: estado vacío y estado de error", async ({ open, errors }) => {
+ let { page, ctx } = await open({ hash: "foro", scenario: {} });
+ await page.waitForSelector("#fl .state");
+ assert((await page.textContent("#fl")).includes("Todavía no hay opiniones"), "sin estado vacío");
+ await ctx.close();
+ ({ page, ctx } = await open({ hash: "foro", scenario: { foroError: "permission-denied" } }));
+ await page.waitForSelector("#fl .state.err");
+ assert((await page.textContent("#fl")).includes("No se pudo cargar el foro (permission-denied)"), "sin mensaje de error");
+ errors.splice(0); // el console.error del error simulado es esperado
+ await ctx.close();
+});
+test("foro: con sesión publica, contador de caracteres y mensaje ¡Publicado!", async ({ open, errors }) => {
+ const { page, ctx } = await open({ hash: "foro", scenario: { user: USER, doc: { p: progreso(0) }, foro: POSTS } });
+ await page.waitForSelector("#fx");
+ await page.fill("#fx", "Hola comunidad");
+ assert(await page.textContent("#fxc") === "14/600", "contador: " + await page.textContent("#fxc"));
+ await page.click("[data-act=post]");
+ await page.waitForFunction(() => document.querySelector("#fs").textContent === "¡Publicado!");
+ const add = await page.evaluate(() => window.__LOG.find(l => l[0] === "foro.add"));
+ assert(add[1].n === "Martina Gattoni" && add[1].u === "u1" && add[1].c === "General" && add[1].x === "Hola comunidad", "campos del foro: " + JSON.stringify(add[1]));
+ assert(await page.textContent("#fxc") === "0/600", "contador no se reinició");
+ assert(await page.locator("#fl .fp").count() === 2, "no apareció la publicación");
+ await ctx.close();
+});
+
 /* @@MAS_TESTS@@ */
 
 await run();
