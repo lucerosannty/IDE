@@ -52,22 +52,40 @@ a{color:var(--br);text-underline-offset:.2em}
 .logo svg{display:block;width:auto;height:28px}
 .mark .s{fill:var(--cel)}
 .mark .l{fill:currentColor}
-.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
-.tabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:1px solid var(--ln);margin-bottom:28px}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{white-space:nowrap;padding:10px 16px;color:var(--mu);text-decoration:none;font-weight:600;border-bottom:4px solid transparent;margin-bottom:-1px}
-.tabs a:hover{color:var(--br)}
-.tabs a.on{color:var(--br);border-bottom-color:var(--ac)}
-.tabs .nav-group{position:relative;flex:0 0 auto}
-.tabs .nav-group summary{white-space:nowrap;list-style:none;cursor:pointer;padding:10px 16px;color:var(--mu);font-weight:600;border-bottom:4px solid transparent;margin-bottom:-1px}
-.tabs .nav-group summary::-webkit-details-marker{display:none}
-.tabs .nav-group summary::after{content:" ▾";font-size:.8em}
-.tabs .nav-group[open] summary,.tabs .nav-group summary:hover{color:var(--br)}
-.tabs .nav-menu{position:fixed;top:var(--menu-top,100px);left:var(--menu-left,20px);z-index:60;min-width:190px;padding:6px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;box-shadow:0 12px 28px -16px rgba(0,0,0,.45)}
-.tabs .nav-menu a{display:block;padding:9px 12px;border:0;margin:0;border-radius:7px}
-.tabs .nav-menu a:hover{background:var(--so)}
-@media(max-width:760px){.tabs .nav-menu{left:16px;right:16px;min-width:0}}
+/* ===== Header y navegación ===== */
+.skip{position:absolute;left:12px;top:-80px;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--br);color:var(--bi);border-radius:var(--r-s);font-weight:600;text-decoration:none}
+.skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+main:focus{outline:none}
+.hdr{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--ln)}
+.hdr-in{display:flex;align-items:center;gap:clamp(12px,3vw,32px);min-height:var(--hdr-h)}
+.nav{display:flex;align-items:center;flex:1;gap:16px;min-width:0}
+.nav-list{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.nav-list>li{position:relative}
+.nav-list a,.nav-mod{position:relative;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-s);background:none;color:var(--mu);font:500 .975rem/1.2 var(--ff-t);text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .15s,background-color .15s}
+.nav-list a:hover,.nav-mod:hover{color:var(--ink);background:var(--sf2)}
+.nav-list a[aria-current=page],.nav-mod.on{color:var(--ink);font-weight:600}
+.nav-list>li>a[aria-current=page]::after,.nav-mod.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--cel-ink);transform:skewX(-24deg)}
+.nav-mod .ico{width:1.1em;height:1.1em;transition:transform .2s var(--ease)}
+.nav-mod[aria-expanded=true] .ico{transform:rotate(180deg)}
+.nav-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:5;min-width:230px;list-style:none;margin:0;padding:6px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r-m);box-shadow:var(--sh)}
+.nav-mod[aria-expanded=true]+.nav-menu{display:block;animation:pop .18s var(--ease)}
+.nav-menu a{display:flex;width:100%;color:var(--ink)}
+.nav-menu a[aria-current=page]{background:var(--sf2)}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+#authbtn{margin-left:auto;white-space:nowrap}
+.hdr .menu-btn{display:none}
+@media (max-width:760px){
+ .hdr-in{gap:10px}
+ .hdr .menu-btn{display:inline-flex;order:3}
+ .nav{display:contents}
+ #authbtn{order:2}
+ .nav-list{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100dvh - var(--hdr-h));overflow:auto;padding:8px var(--gut) 20px;background:var(--bg);border-bottom:1px solid var(--ln);box-shadow:var(--sh)}
+ .hdr.open .nav-list{display:flex}
+ .nav-list a,.nav-mod{width:100%;min-height:48px;font-size:1.0625rem}
+ .nav-list>li>a[aria-current=page]::after,.nav-mod.on::after{left:0;right:auto;top:14px;bottom:14px;width:3px;height:auto}
+ .nav-menu{position:static;min-width:0;padding:0 0 4px 14px;border:0;background:none;box-shadow:none}
+ .nav-mod[aria-expanded=true]+.nav-menu{animation:none}
+}
 .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding:8px 0 48px}
 .hero p,.lead{color:var(--mu);font-size:1.1rem;max-width:34em}
 .cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:24px}
@@ -176,7 +194,6 @@ dialog::backdrop{background:rgba(10,14,40,.55)}
 .qa[open] summary::after{content:"\2212"}
 .qa p{color:var(--mu);margin:0 0 16px}
 .fld input{margin-top:8px}
-.abtn{margin-left:auto;align-self:center;background:var(--br);color:var(--bi);border:0;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
 .amode{display:flex;gap:8px;margin-bottom:16px}
 .amode button{border:1px solid var(--ln);background:transparent;color:var(--ink);border-radius:99px;padding:6px 16px;font:inherit;font-weight:600;cursor:pointer}
 .amode button.on{background:var(--br);color:var(--bi);border-color:var(--br)}
@@ -209,13 +226,16 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4.2A8 8 0 1120 12z"/></symbol>
 </svg>
-<div class="wrap">
-<header class="hdr">
- <a class="logo" href="#inicio" data-go="inicio" aria-label="IDE, ir al inicio"><svg class="mark" viewBox="0 0 1653 875" role="img" aria-hidden="true"><use href="#i-logo"/></svg></a>
- <nav class="tabs" id="nav" role="tablist" aria-label="Secciones"></nav>
+<a class="skip" href="#main" data-act="skip">Saltar al contenido</a>
+<header class="hdr" id="hdr">
+ <div class="wrap hdr-in">
+  <a class="logo" href="#inicio" data-go="inicio" aria-label="IDE, ir al inicio"><svg class="mark" viewBox="0 0 1653 875" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></a>
+  <button class="menu-btn btn sm ghost" type="button" data-act="menu" aria-expanded="false" aria-controls="nav-list"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>Menú</button>
+  <nav class="nav" id="nav" aria-label="Principal"></nav>
+ </div>
 </header>
 
-<main>
+<main id="main" class="wrap" tabindex="-1">
 <div id="home">
  <section class="hero">
   <div>
@@ -250,8 +270,8 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
 <div id="app" hidden></div>
 </main>
 
-<footer>
- <!-- Reemplazá estos enlaces por los perfiles de IDE --> 
+<footer><div class="wrap">
+ <!-- Reemplazá estos enlaces por los perfiles de IDE -->
  <div class="soc">
   <a href="https://www.instagram.com/ide.marcapersonal?obrf=ZnMwMjZqMDdoNGQz" target="_blank" rel="noopener">
     <img src="instagram.png" alt="Instagram" width="26" height="26">
@@ -261,7 +281,7 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
   </a>
 </div>
  <div>IDE: Identidad, Desarrollo y Estrategia. Tu progreso se guarda en este navegador.</div>
-</footer>
+</div></footer>
 <dialog id="dlg" aria-labelledby="dt"><div class="dc">
  <h2 id="dt">¿Quiénes somos?</h2>
  <p>Somos Lucas Paganti, Martina Gattoni y Carolina Herrera, estudiantes de Comunicación Digital y creadores de IDE (Identidad, Desarrollo y Estrategia).</p>
@@ -354,7 +374,6 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
  <button class="btn" data-act="cert">Descargar mi certificado</button>
  <p id="cmsg" class="msg" role="status"></p>
 </div></dialog>
-</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -614,25 +633,31 @@ const allDone=()=>M.every(ok);
 const chips=m=>{const z=st(m.id).z;return `<span class="chip${ok(m)?" on":""}">${ok(m)?"✓ Cuestionario aprobado":"Cuestionario pendiente"}</span>`+(z?`<span class="chip">Mejor resultado: ${z} de ${m.z.length}</span>`:"")};
 const NAV=[["inicio","Inicio"],...M.map(m=>[m.s,m.n]),["foro","Foro"],["faq","Preguntas frecuentes"],["manual","Mi manual"]];
 $("#nav").innerHTML=
- `<a href="#inicio" data-go="inicio" role="tab">Inicio</a>
-  <details class="nav-group">
-   <summary>Módulos</summary>
-   <div class="nav-menu">${M.map(m=>`<a href="#${m.s}" data-go="${m.s}" role="tab">${E(m.n)}</a>`).join("")}</div>
-  </details>
-  <a href="#foro" data-go="foro" role="tab">Foro</a>
-  <a href="#faq" data-go="faq" role="tab">Preguntas frecuentes</a>
-  <a href="#manual" data-go="manual" role="tab">Mi manual</a>
-  <button class="abtn" data-act="auth" id="authbtn">Ingresar</button>`;
-const moduleDropdown = $("#nav .nav-group");
-moduleDropdown.addEventListener("toggle", () => {
- if (!moduleDropdown.open) return;
- const r = moduleDropdown.querySelector("summary").getBoundingClientRect();
- const menu = moduleDropdown.querySelector(".nav-menu");
- menu.style.setProperty("--menu-top", `${r.bottom + 4}px`);
- menu.style.setProperty("--menu-left", `${Math.max(12, Math.min(r.left, window.innerWidth - 210))}px`);
+ `<ul class="nav-list" id="nav-list">
+  <li><a href="#inicio" data-go="inicio">Inicio</a></li>
+  <li class="nav-group">
+   <button type="button" class="nav-mod" aria-expanded="false" aria-controls="nav-mods">Módulos${ico("chev")}</button>
+   <ul class="nav-menu" id="nav-mods">${M.map(m=>`<li><a href="#${m.s}" data-go="${m.s}">${E(m.n)}</a></li>`).join("")}</ul>
+  </li>
+  <li><a href="#foro" data-go="foro">Foro</a></li>
+  <li><a href="#faq" data-go="faq">Preguntas frecuentes</a></li>
+  <li><a href="#manual" data-go="manual">Mi manual</a></li>
+ </ul>
+ <button class="abtn btn sm ghost" type="button" data-act="auth" id="authbtn">Ingresar</button>`;
+// Menú de módulos (desplegable) y menú móvil: botones con aria-expanded, se cierran con Esc o clic afuera.
+const navGroup=$("#nav .nav-group"),modBtn=$("#nav .nav-mod"),menuBtn=$(".menu-btn"),hdr=$("#hdr");
+const setMods=o=>modBtn.setAttribute("aria-expanded",o);
+const setMenu=o=>{hdr.classList.toggle("open",o);menuBtn.setAttribute("aria-expanded",o)};
+const closeMenus=()=>{setMods(false);setMenu(false)};
+modBtn.addEventListener("click",()=>setMods(modBtn.getAttribute("aria-expanded")!=="true"));
+document.addEventListener("click",e=>{
+ if(!navGroup.contains(e.target))setMods(false);
+ if(!hdr.contains(e.target))setMenu(false);
 });
-document.addEventListener("click", e => {
- if (moduleDropdown.open && !moduleDropdown.contains(e.target)) moduleDropdown.open = false;
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Escape")return;
+ if(modBtn.getAttribute("aria-expanded")==="true"){setMods(false);modBtn.focus()}
+ else if(hdr.classList.contains("open")){setMenu(false);menuBtn.focus()}
 });
 
 function homeList(){
@@ -679,7 +704,8 @@ function manual(){
 
 function view(r){
  cur=r;
- document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.go===r;a.classList.toggle("on",on);a.setAttribute("aria-selected",on)});
+ document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.go===r;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ modBtn.classList.toggle("on",M.some(x=>x.s===r));
  const m=M.find(x=>x.s===r);
  $("#home").hidden=r!=="inicio";$("#app").hidden=r==="inicio";
  if(r==="inicio")homeList();
@@ -689,7 +715,7 @@ function view(r){
   if(m&&!lk&&!loading)document.querySelectorAll("#app textarea").forEach(t=>t.value=st(m.id).f[t.dataset.k]||"")}
  window.scrollTo(0,0);
 }
-function go(r){try{history.replaceState(null,"",r==="inicio"?location.pathname+location.search:"#"+r)}catch(e){}const menu=$("#nav .nav-group");if(menu)menu.open=false;view(r)}
+function go(r){try{history.replaceState(null,"",r==="inicio"?location.pathname+location.search:"#"+r)}catch(e){}closeMenus();view(r)}
 
 function grade(m){
  if(!m)return;
@@ -729,6 +755,8 @@ document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go);return}
  const a=e.target.closest("[data-act]");if(!a)return;
  const k=a.dataset.act,m=M.find(x=>x.s===cur);
+ if(k==="skip"){e.preventDefault();$("#main").focus();return}
+ if(k==="menu"){setMenu(!hdr.classList.contains("open"));return}
  if(k==="grade")grade(m);
  else if(k==="post")post();
  else if(k==="about")$("#dlg").showModal();
