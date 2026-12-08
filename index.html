@@ -86,9 +86,11 @@ main:focus{outline:none}
  .nav-menu{position:static;min-width:0;padding:0 0 4px 14px;border:0;background:none;box-shadow:none}
  .nav-mod[aria-expanded=true]+.nav-menu{animation:none}
 }
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding:8px 0 48px}
-.hero p,.lead{color:var(--mu);font-size:1.1rem;max-width:34em}
-.cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:24px}
+/* ===== Hero ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center;padding:clamp(40px,7vw,104px) 0 clamp(56px,8vw,112px)}
+.hero h1{max-width:12.5ch;margin-bottom:.45em}
+.hero p,.lead{color:var(--mu);font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.55;max-width:34em}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:32px}
 /* ===== Botones ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;background:var(--br);color:var(--bi);border:2px solid var(--br);border-radius:var(--r-s);font:600 1rem/1.2 var(--ff-t);letter-spacing:.005em;cursor:pointer;text-decoration:none;transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
 .btn:hover{background:color-mix(in srgb,var(--br) 86%,var(--ink))}
@@ -98,13 +100,28 @@ main:focus{outline:none}
 .btn.ghost:hover{border-color:var(--br);background:color-mix(in srgb,var(--br) 7%,transparent)}
 .btn.ok{background:var(--ok);border-color:var(--ok);color:var(--bi)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
-.pv{display:grid;gap:10px}
-.idcard{background:var(--sf);border:1px solid var(--ln);border-top:10px solid var(--ac);border-radius:18px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;transform:rotate(-1.5deg);box-shadow:0 14px 30px -18px var(--br);margin-bottom:8px}
-.photo{width:60px;height:60px;border-radius:50%;background:var(--br);color:var(--bi);display:grid;place-items:center;font-weight:800;font-size:1.3rem}
-.idcard b{display:block;font-size:1.25rem;line-height:1.2}
-.idcard .r,.hint,.msg,.side small{color:var(--mu)}
-.idcard p{grid-column:1/-1;margin:10px 0 0;font-style:italic}
-.hint{font-size:.9rem;margin:0}
+/* ===== Tarjeta de identidad (pieza protagonista) ===== */
+.pv{display:grid;gap:22px;perspective:1600px}
+.idcard{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.6;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,5cqi,24px);padding:clamp(20px,7.5cqi,40px);color:var(--on-navy);background:var(--navy);border-radius:var(--r-l);box-shadow:0 2px 4px rgb(10 33 91/.18),0 40px 70px -36px rgb(10 33 91/.6);transform:rotateY(-10deg) rotateX(5deg) rotateZ(-1.2deg);transition:transform .7s var(--ease)}
+.idcard::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(130% 110% at 100% 0%,var(--navy-2),transparent 62%)}
+.idcard::after{content:"";position:absolute;inset:clamp(8px,2.6cqi,14px);border:1px solid rgb(255 255 255/.13);border-radius:calc(var(--r-l) - 10px);pointer-events:none}
+.pv:hover .idcard{transform:rotateY(-4deg) rotateX(2deg)}
+.idc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.idc-logo{height:clamp(18px,6.4cqi,32px);width:auto;color:#fff}
+.idc-k{color:var(--on-navy-2);font:500 clamp(.6875rem,2.7cqi,.8125rem)/1.2 var(--ff-t);letter-spacing:.01em;text-align:right}
+.idc-id{display:flex;align-items:center;gap:clamp(12px,4.5cqi,22px);align-self:center;min-width:0}
+.photo{flex:0 0 auto;display:grid;place-items:center;width:clamp(48px,17cqi,84px);aspect-ratio:1;border-radius:50%;border:2px solid var(--cel);color:#fff;font:600 clamp(1rem,5.6cqi,1.75rem)/1 var(--ff-d);letter-spacing:-.02em}
+.idcard b{display:block;font:650 clamp(1.25rem,7.4cqi,2.5rem)/1.05 var(--ff-d);letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:balance}
+.idcard .r{display:block;margin-top:.35em;color:var(--cel);font:500 clamp(.875rem,3.6cqi,1.125rem)/1.3 var(--ff-t)}
+.idc-foot{display:flex;align-items:flex-start;gap:12px}
+.idc-slash{flex:0 0 auto;width:clamp(22px,7cqi,36px);height:clamp(8px,2.4cqi,12px);margin-top:.5em;background:var(--cel);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.idcard p{margin:0;color:var(--on-navy-2);font:italic 400 clamp(.9375rem,3.6cqi,1.1875rem)/1.4 var(--ff-t);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference){.hero .idcard{animation:card-in 1.1s var(--ease) .15s both}}
+@keyframes card-in{from{opacity:0;transform:translateY(28px) rotateY(-28deg) rotateX(14deg) rotateZ(-3deg)}}
+@media (prefers-reduced-motion:reduce){.idcard,.pv:hover .idcard{transform:none;transition:none}}
+.hint,.msg,.side small{color:var(--mu)}
+.hint{font-size:.9375rem;margin:0;line-height:1.55}
+.hero .pv .hint{max-width:36em;font-size:.9375rem;line-height:1.55}
 /* ===== Campos ===== */
 input[type=text],input[type=email],input[type=password],textarea,select{width:100%;min-height:48px;border:1.5px solid var(--ln-s);border-radius:var(--r-s);padding:11px 14px;background:var(--sf);color:var(--ink);font:400 1rem/1.4 var(--ff-t);transition:border-color .15s,box-shadow .15s}
 input::placeholder,textarea::placeholder{color:var(--mu);opacity:1}
@@ -199,7 +216,7 @@ dialog::backdrop{background:rgba(10,14,40,.55)}
 .amode button.on{background:var(--br);color:var(--bi);border-color:var(--br)}
 .sep{margin:14px 0 8px}
 input:disabled{opacity:.75;cursor:not-allowed}
-@media (max-width:760px){.frow{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.mrow{grid-template-columns:40px 1fr}.side{grid-column:1/-1}}
+@media (max-width:760px){.frow{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:40px 1fr}.side{grid-column:1/-1}}
 /* Barra de desplazamiento con la estética del sitio */
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:var(--bg)}
@@ -244,10 +261,13 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
    <div class="cta"><button class="btn" data-go="espejo">Empezar por el módulo 1</button></div>
   </div>
   <div class="pv">
-   <div class="idcard" aria-live="polite">
-    <div class="photo" id="ini">?</div>
-    <div><b id="cn">Tu nombre</b><span class="r" id="cr">Tu especialidad</span></div>
-    <p id="cv">“Mi slogan es...”</p>
+   <div class="idcard" data-card aria-live="polite">
+    <div class="idc-top" aria-hidden="true"><svg class="mark idc-logo" viewBox="0 0 1653 875" focusable="false"><use href="#i-logo"/></svg><span class="idc-k">Identidad, Desarrollo y Estrategia</span></div>
+    <div class="idc-id">
+     <div class="photo" id="ini" data-f="ini" aria-hidden="true">?</div>
+     <div><b id="cn" data-f="cn">Tu nombre</b><span class="r" id="cr" data-f="cr">Tu especialidad</span></div>
+    </div>
+    <div class="idc-foot"><span class="idc-slash" aria-hidden="true"></span><p id="cv" data-f="cv">“Mi slogan es…”</p></div>
    </div>
 <p class="hint" id="chint">Tu tarjeta de marca personal es tu certificado: la recibís al aprobar los cuatro cuestionarios, con los datos que completaste al registrarte.</p>
   </div>
@@ -1213,12 +1233,15 @@ function bind(){
   const r=USER?p.r||"":"";
   const v=USER?p.v||"":"";
 
-  $("#cn").textContent=n||"Tu nombre";
-  $("#cr").textContent=r||"Tu especialidad";
-  $("#cv").textContent=v?"“"+v+"”":"“Mi slogan es...”";
-
-  $("#ini").textContent=n
-    ? n.split(/\s+/).slice(0,2)
+  document.querySelectorAll("[data-card]").forEach(c=>paintCard(c,n,r,v));
+}
+// Pinta una tarjeta (hero, vista previa del perfil o felicitación) con nombre, especialidad y slogan.
+function paintCard(c,n,r,v){
+  c.querySelector("[data-f=cn]").textContent=n||"Tu nombre";
+  c.querySelector("[data-f=cr]").textContent=r||"Tu especialidad";
+  c.querySelector("[data-f=cv]").textContent=v?"“"+v+"”":"“Mi slogan es…”";
+  c.querySelector("[data-f=ini]").textContent=n
+    ? n.split(/\s+/).filter(Boolean).slice(0,2)
         .map(w=>w[0].toUpperCase()).join("")
     : "?";
 }
