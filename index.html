@@ -88,7 +88,7 @@ main:focus{outline:none}
 }
 /* ===== Hero ===== */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center;padding:clamp(40px,7vw,104px) 0 clamp(56px,8vw,112px)}
-.hero h1{max-width:12.5ch;margin-bottom:.45em}
+.hero h1{margin-bottom:.45em}
 .hero p,.lead{color:var(--mu);font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.55;max-width:34em}
 .cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:32px}
 /* ===== Botones ===== */
@@ -102,7 +102,7 @@ main:focus{outline:none}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 /* ===== Tarjeta de identidad (pieza protagonista) ===== */
 .pv{display:grid;gap:22px;perspective:1600px}
-.idcard{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.6;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,5cqi,24px);padding:clamp(20px,7.5cqi,40px);color:var(--on-navy);background:var(--navy);border-radius:var(--r-l);box-shadow:0 2px 4px rgb(10 33 91/.18),0 40px 70px -36px rgb(10 33 91/.6);transform:rotateY(-10deg) rotateX(5deg) rotateZ(-1.2deg);transition:transform .7s var(--ease)}
+.idcard{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.6;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,5cqi,24px);padding:clamp(20px,7.5cqi,40px);color:var(--on-navy);background:var(--navy);border-radius:var(--r-l);box-shadow:0 0 0 1px rgb(142 195 222/.16),0 2px 4px rgb(10 33 91/.18),0 40px 70px -36px rgb(10 33 91/.6);transform:rotateY(-10deg) rotateX(5deg) rotateZ(-1.2deg);transition:transform .7s var(--ease)}
 .idcard::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(130% 110% at 100% 0%,var(--navy-2),transparent 62%)}
 .idcard::after{content:"";position:absolute;inset:clamp(8px,2.6cqi,14px);border:1px solid rgb(255 255 255/.13);border-radius:calc(var(--r-l) - 10px);pointer-events:none}
 .pv:hover .idcard{transform:rotateY(-4deg) rotateX(2deg)}
@@ -128,15 +128,15 @@ input::placeholder,textarea::placeholder{color:var(--mu);opacity:1}
 input:hover,textarea:hover{border-color:var(--ink)}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;border-color:var(--br);box-shadow:0 0 0 3px color-mix(in srgb,var(--br) 35%,transparent)}
 input[aria-invalid=true]{border-color:var(--no)}
-.jr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:26px 0;margin-bottom:48px}
-.jr p{color:var(--mu);margin:0}
-.jr h3{color:var(--br)}
-.mlist{list-style:none;margin:0 0 40px;padding:0}
-.mrow{display:grid;grid-template-columns:56px 1fr 220px;gap:20px;align-items:center;padding:22px 0;border-top:1px solid var(--ln)}
-.mrow:last-child{border-bottom:1px solid var(--ln)}
-.mrow p{color:var(--mu);margin:0}
-.num{font-size:2.6rem;font-weight:900;color:var(--br);line-height:1}
-.side{display:grid;gap:6px}
+/* ===== Los 4 pasos (secuencia real: numerados) ===== */
+.jr{counter-reset:paso;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:0 0 clamp(56px,8vw,112px);padding:0;border-top:1px solid var(--ln)}
+.jr>div{counter-increment:paso;position:relative;padding-top:28px}
+.jr>div::before{content:counter(paso);display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--cel-ink);font:600 .9375rem/1 var(--ff-d)}
+.jr>div::after{content:"";position:absolute;top:-2px;left:0;width:44px;height:3px;background:var(--cel-ink);transform:skewX(-24deg);transform-origin:0 0}
+.jr h3{color:var(--ink);font-size:clamp(1.1875rem,1.05rem + .5vw,1.4375rem)}
+.jr p{color:var(--mu);margin:0;max-width:22ch}
+@media (max-width:900px){.jr{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
+@media (max-width:480px){.jr{grid-template-columns:minmax(0,1fr);border-top:0}.jr>div{border-top:1px solid var(--ln);padding-bottom:4px}.jr p{max-width:none}}
 .bar{height:8px;background:var(--so);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .3s}
 /* Indicadores de progreso por módulo (sin porcentajes) */
@@ -188,21 +188,35 @@ footer{border-top:1px solid var(--ln);padding:24px 0 32px;color:var(--mu);font-s
 .tg{border:1px solid var(--ln);border-radius:99px;padding:1px 10px;font-size:.8rem}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .lnkb{background:none;border:0;color:var(--no);cursor:pointer;font:inherit;font-size:.9rem;padding:0}
-.about{display:block;width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-left:8px solid var(--ac);border-radius:14px;padding:20px 24px;font:inherit;color:var(--ink);cursor:pointer;margin:0 0 40px}
+/* ===== ¿Quiénes somos? ===== */
+.about{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;width:100%;margin:0 0 clamp(56px,8vw,112px);padding:clamp(24px,4vw,44px);text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r-l);font:inherit;color:var(--ink);cursor:pointer;transition:border-color .2s,background-color .2s}
 .about:hover{border-color:var(--br)}
-.about b{display:block;font-size:1.4rem;letter-spacing:-.02em}
-.about span{color:var(--mu)}
-dialog{border:1px solid var(--ln);border-radius:18px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--sf);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
-dialog::backdrop{background:rgba(10,14,40,.55)}
+.about b{font:650 clamp(1.5rem,1.2rem + 1.3vw,2.25rem)/1.1 var(--ff-d);letter-spacing:-.025em}
+.about span{grid-column:1;color:var(--mu);font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+.about .go{grid-column:2;grid-row:1/span 2;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--br);color:var(--bi);transition:transform .25s var(--ease)}
+.about:hover .go{transform:translateX(4px)}
+/* ===== Diálogos (base) ===== */
+dialog{border:0;padding:0;width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border-radius:var(--r-l);background:var(--sf);color:var(--ink);box-shadow:0 40px 90px -30px rgb(0 0 0/.55)}
+dialog::backdrop{background:rgb(4 12 34/.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:dlg-in .28s var(--ease)}}
+@keyframes dlg-in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.dh h2{margin:0;font-size:clamp(1.375rem,1.2rem + .8vw,1.75rem)}
+.x{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--ln);border-radius:50%;background:var(--sf);color:var(--ink);cursor:pointer;transition:background-color .15s}
+.x:hover{background:var(--sf2)}
 #cdlg .dc{position:relative;padding-top:56px}
 #cdlg .cert-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:1px solid var(--ln);border-radius:50%;background:var(--sf);color:var(--ink);font:700 24px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}
 #cdlg .cert-close:hover{background:var(--so)}
-.dc{padding:28px}
-.dc ul{padding-left:1.2em;margin:0 0 22px}
-.dc li{margin-bottom:.5em}
-#dlg{max-width:640px;max-height:calc(100vh - 32px);overflow-y:auto}
-#dlg h3{margin-top:1.3em}
-.tagline{margin:1.3em 0 20px;padding-top:14px;border-top:1px solid var(--ln);color:var(--mu)}
+.dc{--pad:clamp(22px,4vw,36px);padding:var(--pad)}
+.dc ul{padding-left:0;margin:0 0 24px;list-style:none}
+.dc li{position:relative;margin-bottom:.6em;padding-left:26px}
+.dc li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:5px;background:var(--cel-ink);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+#dlg{width:min(680px,calc(100% - 24px))}
+#dlg .dh{position:sticky;top:0;z-index:1;margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 20px;padding:18px var(--pad);background:var(--sf);border-bottom:1px solid var(--ln)}
+#dlg p,#dlg li{color:var(--mu)}
+#dlg h3{margin-top:1.6em;color:var(--ink)}
+.tagline{margin:1.6em 0 24px;padding-top:18px;border-top:1px solid var(--ln);color:var(--mu)}
+.tagline b{color:var(--ink)}
 .qa{border-bottom:1px solid var(--ln)}
 .qa:last-child{border-bottom:0}
 .qa summary{cursor:pointer;font-weight:700;padding:14px 32px 14px 0;list-style:none;position:relative}
@@ -256,7 +270,7 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
 <div id="home">
  <section class="hero">
   <div>
-   <h1>Tu identidad ya comunica. Decidí qué dice.</h1>
+   <h1>Tu identidad ya comunica.<br> Decidí qué dice.</h1>
    <p>IDE (Identidad, Desarrollo y Estrategia) te acompaña en cuatro módulos para que analices tu presencia digital, descubras tu diferencial y conviertas lo que sabés en una marca personal con estrategia propia.</p>
    <div class="cta"><button class="btn" data-go="espejo">Empezar por el módulo 1</button></div>
   </div>
@@ -278,7 +292,7 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
   <div><h3>Comunicarte</h3><p>Adaptá tu mensaje a cada red.</p></div>
   <div><h3>Planificarte</h3><p>Pasá de las ideas a un plan de 15 días.</p></div>
  </section>
- <button class="about" data-act="about" aria-haspopup="dialog"><b>¿Quiénes somos?</b><span>Conocé al equipo detrás de IDE y qué buscamos con esta página.</span></button>
+ <button class="about" data-act="about" aria-haspopup="dialog"><b>¿Quiénes somos?</b><span>Conocé al equipo detrás de IDE y qué buscamos con esta página.</span><span class="go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span></button>
  <section class="end">
   <h2>Tu progreso</h2>
   <div id="progress-modules" class="progress-modules" aria-label="Estado de los cuatro módulos"></div>
@@ -303,7 +317,7 @@ dialog::-webkit-scrollbar-thumb{border-color:var(--sf)}
  <div>IDE: Identidad, Desarrollo y Estrategia. Tu progreso se guarda en este navegador.</div>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dt"><div class="dc">
- <h2 id="dt">¿Quiénes somos?</h2>
+ <div class="dh"><h2 id="dt">¿Quiénes somos?</h2><button class="x" type="button" data-act="shut" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <p>Somos Lucas Paganti, Martina Gattoni y Carolina Herrera, estudiantes de Comunicación Digital y creadores de IDE (Identidad, Desarrollo y Estrategia).</p>
  <p>IDE nació de algo que vemos todos los días: hay muchísima información sobre marca personal y redes sociales, pero suele estar dispersa y no siempre contempla los objetivos de cada persona. Frente a esto, pensamos en crear un espacio que reúna herramientas, conocimientos y estrategias para acompañar a quienes buscan construir y fortalecer su presencia en el mundo digital.</p>
  <h3>¿Qué buscamos con esta página?</h3>
