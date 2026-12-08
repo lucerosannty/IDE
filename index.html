@@ -1227,35 +1227,55 @@ async function resetPw(){
 
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function wrapTxt(x,t,w){const out=[];let l="";t.split(/\s+/).forEach(wd=>{const n=l?l+" "+wd:wd;if(x.measureText(n).width>w&&l){out.push(l);l=wd}else l=n});if(l)out.push(l);return out}
-function cert(){
+// Logo IDE como Path2D (mismo trazado que el SVG del sitio, caja 1653×875).
+const LOGO_L=new Path2D("M0 0h179v875H0zM263 0h309c288 0 431 180 431 437.5S860 875 572 875H263zM444 156v565h123c165 0 255-105 255-283S732 156 567 156zM1057 0h596v151h-416v208h384v148h-384v217h416v151h-596z");
+const LOGO_S=new Path2D("M1024 345h269l-41 157h-228z");
+// Espera las fuentes del sitio para dibujarlas en el canvas (máximo 1,5 s; si no, usa Arial).
+const fontsReady=()=>Promise.race([Promise.all(["600 40px Sora","500 30px Figtree","italic 30px Figtree"].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
+async function cert(){
  if(!USER){notice("","Ingresá con tu cuenta para descargar el certificado.");return}
  if(!progressReady){notice("","Estamos recuperando tu progreso. Probá de nuevo en unos segundos.");return}
  if(!allDone()){notice("","Tenés que aprobar los cuatro módulos con 5 de 5 respuestas correctas para descargar el certificado.");return}
  const msg=$("#cmsg"),p=P._perfil||{},nombre=dn(),esp=p.r||"",slo=p.v||"";
+ await fontsReady();
+ // El certificado es la tarjeta de identidad en grande (1600×1000, la misma proporción 1,6:1).
  const W=1600,H=1000,c=document.createElement("canvas");c.width=W;c.height=H;
- const x=c.getContext("2d"),F="Arial, Helvetica, sans-serif";
- x.fillStyle="#f6f7fb";x.fillRect(0,0,W,H);
- x.save();rr(x,50,50,W-100,H-100,40);x.clip();
- x.fillStyle="#ffffff";x.fillRect(0,0,W,H);
- x.fillStyle="#f2b705";x.fillRect(0,0,W,86);
- x.restore();
- x.strokeStyle="#dde1ee";x.lineWidth=2;rr(x,50,50,W-100,H-100,40);x.stroke();
- x.textAlign="left";x.fillStyle="#1f3a93";x.font="900 80px "+F;x.fillText("IDE",130,214);
- x.fillStyle="#566080";x.font="26px "+F;x.fillText("Identidad, Desarrollo y Estrategia",132,256);
- x.textAlign="center";
- x.fillStyle="#141a33";x.font="800 62px "+F;x.fillText("Certificado de finalización",W/2,352);
- x.fillStyle="#566080";x.font="30px "+F;x.fillText("Se otorga a",W/2,410);
- x.fillStyle="#1f3a93";x.beginPath();x.arc(W/2,500,56,0,Math.PI*2);x.fill();
- x.fillStyle="#ffffff";x.font="800 44px "+F;x.textBaseline="middle";
- x.fillText(nombre.split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join(""),W/2,503);x.textBaseline="alphabetic";
- let fz=88;x.font=`800 ${fz}px ${F}`;
- while(x.measureText(nombre).width>1250&&fz>40){fz-=4;x.font=`800 ${fz}px ${F}`}
- x.fillStyle="#1f3a93";x.fillText(nombre,W/2,642);
- x.fillStyle="#141a33";x.font="600 38px "+F;x.fillText(esp,W/2,702);
- if(slo){x.fillStyle="#566080";x.font="italic 34px "+F;wrapTxt(x,"“"+slo+"”",1200).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,762+i*46))}
- x.fillStyle="#566080";x.font="26px "+F;
- x.fillText("por completar los cuatro módulos del curso “Construí tu marca personal”",W/2,884);
- x.fillText(new Date().toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"}),W/2,924);
+ const x=c.getContext("2d"),D="Sora, Arial, Helvetica, sans-serif",T="Figtree, Arial, Helvetica, sans-serif";
+ const NAVY="#0A215B",CEL="#8EC3DE",SOFT="#C9D6EC",L=120,R=W-120;
+ x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+ const g=x.createRadialGradient(W,0,0,W,0,W*.9);g.addColorStop(0,"#16357F");g.addColorStop(1,"rgba(10,33,91,0)");
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle="rgba(255,255,255,.14)";x.lineWidth=2;rr(x,36,36,W-72,H-72,40);x.stroke();
+ // Encabezado: logo y nombre completo de IDE
+ x.save();x.translate(L,104);x.scale(68/875,68/875);x.fillStyle="#fff";x.fill(LOGO_L,"evenodd");x.fillStyle=CEL;x.fill(LOGO_S);x.restore();
+ x.textAlign="right";x.fillStyle=SOFT;x.font="500 26px "+T;x.fillText("Identidad, Desarrollo y Estrategia",R,150);
+ x.textAlign="left";
+ x.fillStyle=CEL;x.font="600 34px "+D;x.fillText("Certificado de finalización",L,300);
+ x.fillStyle=SOFT;x.font="400 26px "+T;x.fillText("Se otorga a",L,344);
+ // Monograma + nombre + especialidad
+ const cy=478,rad=72;
+ x.strokeStyle=CEL;x.lineWidth=4;x.beginPath();x.arc(L+rad,cy,rad,0,Math.PI*2);x.stroke();
+ x.fillStyle="#fff";x.font="600 54px "+D;x.textAlign="center";x.textBaseline="middle";
+ x.fillText(nombre.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(""),L+rad,cy+3);
+ x.textAlign="left";x.textBaseline="alphabetic";
+ const nx=L+rad*2+44,nw=R-nx;let fz=100;x.font=`650 ${fz}px ${D}`;
+ while(x.measureText(nombre).width>nw&&fz>44){fz-=4;x.font=`650 ${fz}px ${D}`}
+ // Si aun en el tamaño mínimo no entra, el nombre pasa a dos líneas.
+ const nl=x.measureText(nombre).width>nw?wrapTxt(x,nombre,nw).slice(0,2):[nombre];
+ const ny=cy+fz*.18-(nl.length-1)*fz*.55;
+ x.fillStyle="#fff";nl.forEach((l,i)=>x.fillText(l,nx,ny+i*fz*1.1));
+ x.fillStyle=CEL;x.font="500 38px "+T;x.fillText(esp,nx,ny+(nl.length-1)*fz*1.1+58,nw);
+ // Slogan con el trazo del logo
+ if(slo){
+  x.fillStyle=CEL;x.beginPath();x.moveTo(L,682);x.lineTo(L+60,682);x.lineTo(L+50,700);x.lineTo(L,700);x.closePath();x.fill();
+  x.fillStyle=SOFT;x.font="italic 400 38px "+T;wrapTxt(x,"“"+slo+"”",R-L-90).slice(0,2).forEach((l,i)=>x.fillText(l,L+90,703+i*52));
+ }
+ // Pie: motivo y fecha
+ x.strokeStyle="rgba(255,255,255,.14)";x.lineWidth=2;x.beginPath();x.moveTo(L,846);x.lineTo(R,846);x.stroke();
+ x.fillStyle=SOFT;x.font="400 24px "+T;
+ x.fillText("por completar los cuatro módulos del curso “Construí tu marca personal”",L,900);
+ x.textAlign="right";x.fillStyle="#fff";x.font="600 24px "+T;
+ x.fillText(new Date().toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"}),R,900);
  const slug=nombre.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"")||"alumno";
  if(!window.jspdf || !window.jspdf.jsPDF){
   if(msg)msg.textContent="No se pudo cargar el generador de PDF. Revisá tu conexión y volvé a intentar.";
